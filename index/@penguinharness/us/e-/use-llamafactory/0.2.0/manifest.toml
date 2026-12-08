@@ -1,0 +1,18 @@
+name = "@penguinharness/use-llamafactory"
+version = "0.2.0"
+description = "LlamaFactory for PenguinHarness: a training app — describe a run or let AI configure it, start it on your GPUs, follow every run in a task list, open one for its curves, config, results and log, and retrain from any run — plus a Skill with which the Agent fine-tunes, evaluates, exports and serves models with llamafactory-cli from chat."
+authors = ["Prism-Shadow <https://github.com/Prism-Shadow>"]
+license = "Apache-2.0"
+repository = "https://github.com/Prism-Shadow/penguin-harness-llm-dev"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-llm-dev/tree/use-llamafactory-v0.2.0/plugins/use-llamafactory"
+title = "LlamaFactory"
+title_zh = "LlamaFactory"
+description_zh = "LlamaFactory 微调应用：用一句话描述或让 AI 帮你配置训练，一键在 GPU 上启动；任务列表跟踪每次训练，点开查看曲线、配置、结果和日志，任意任务都能改配置重新训练。附带 Skill，让 Agent 在对话里用 llamafactory-cli 微调、评估、导出和部署模型。"
+keywords = ["workbench", "llamafactory", "fine-tuning", "linux"]
+categories = ["ai-app-development"]
+owners = ["hiyouga"]
+integrity = "sha512-wcYek97uXUAxSX7pAD34e3mYkfLyCsKLHfEmvenN15/8u/peFthAAUtSKKiRxV6JVskcuem8eXJW9qZzfqIYhw=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-llm-dev/releases/download/use-llamafactory-v0.2.0/penguinharness-use-llamafactory-0.2.0.tgz"
