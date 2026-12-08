@@ -39,6 +39,9 @@ importers:
       '@prismshadow/penguin-plugin-index':
         specifier: workspace:*
         version: link:../../plugin-index
+      esbuild:
+        specifier: ^0.28.2
+        version: 0.28.2
       semver:
         specifier: ^7.6.3
         version: 7.8.5

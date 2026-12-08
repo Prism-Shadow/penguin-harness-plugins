@@ -71,7 +71,7 @@ try {
   if (mainReader !== undefined && mainReader !== "") {
     const label = mainLabel(mainReader);
     try {
-      readers.push(await sourceReader(label, mainReader));
+      readers.push(await sourceReader(label, mainReader, workDir));
     } catch (err) {
       failures.push({ label, error: err instanceof Error ? err.message : String(err) });
     }

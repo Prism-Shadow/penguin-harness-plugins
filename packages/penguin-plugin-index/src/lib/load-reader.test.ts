@@ -8,7 +8,10 @@
  *   load, named, and the others still load.
  * - A version whose package has no reader export fails to load, named.
  * - A registry that cannot be read is a failure, not an empty list of readers.
- * - A reader in source loads from its file.
+ * - A reader in source loads from its file, with every module of its checkout it imports by the
+ *   `.js` name its build emits, and the packages it imports from the checker's own dependencies.
+ * - A reader in source that imports something neither its checkout nor the checker has fails to
+ *   load, naming the import.
  */
 import { createHash } from "node:crypto";
 import fs from "node:fs";
@@ -149,19 +152,77 @@ describe("publishedReaders", () => {
 });
 
 describe("sourceReader", () => {
-  it("loads the reader a harness checkout carries in source", async () => {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "penguin-reader-src-"));
-    try {
-      const file = path.join(dir, "index-document.ts");
-      fs.writeFileSync(
-        file,
-        "export function parsePluginIndex(data: unknown): unknown {\n  return { main: data };\n}\n",
-      );
-      const reader = await sourceReader("penguin-harness main", file);
-      expect(reader.label).toBe("penguin-harness main");
-      expect(reader.parse([1], "index.json")).toEqual({ main: [1] });
-    } finally {
-      fs.rmSync(dir, { recursive: true, force: true });
+  let checkout: string;
+  let workDir: string;
+  beforeEach(() => {
+    checkout = fs.mkdtempSync(path.join(os.tmpdir(), "penguin-reader-src-"));
+    workDir = fs.mkdtempSync(path.join(os.tmpdir(), "penguin-readers-"));
+  });
+  afterEach(() => {
+    fs.rmSync(checkout, { recursive: true, force: true });
+    fs.rmSync(workDir, { recursive: true, force: true });
+  });
+
+  /** Writes `files` (relative path to TypeScript source) into the checkout. */
+  function sources(files: Record<string, string>): void {
+    for (const [name, text] of Object.entries(files)) {
+      const file = path.join(checkout, name);
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.writeFileSync(file, text);
     }
+  }
+
+  const reader = () => path.join(checkout, "plugin/index-document.ts");
+
+  it("loads the reader a harness checkout carries in source", async () => {
+    sources({
+      "plugin/index-document.ts":
+        "export function parsePluginIndex(data: unknown): unknown {\n  return { main: data };\n}\n",
+    });
+    const loaded = await sourceReader("penguin-harness main", reader(), workDir);
+    expect(loaded.label).toBe("penguin-harness main");
+    expect(loaded.parse([1], "index.json")).toEqual({ main: [1] });
+  });
+
+  it("brings along the modules the reader imports by their built .js names", async () => {
+    sources({
+      "plugin/index-document.ts":
+        'import { compatible } from "./compatibility.js";\n' +
+        'import { rowName } from "../shared/rows.js";\n' +
+        "export function parsePluginIndex(data: unknown[]): unknown {\n" +
+        "  return data.map((row) => ({ row: rowName(row), compatible: compatible(row) }));\n}\n",
+      "plugin/compatibility.ts":
+        "export const compatible = (row: unknown): boolean => typeof row === 'string';\n",
+      "shared/rows.ts": "export const rowName = (row: unknown): string => `row ${String(row)}`;\n",
+    });
+    const loaded = await sourceReader("penguin-harness main", reader(), workDir);
+    expect(loaded.parse(["a", 2], "index.json")).toEqual([
+      { row: "row a", compatible: true },
+      { row: "row 2", compatible: false },
+    ]);
+  });
+
+  it("resolves a package the reader imports from the checker's own dependencies", async () => {
+    sources({
+      "plugin/index-document.ts":
+        'import semver from "semver";\n' +
+        "export function parsePluginIndex(data: string[]): unknown {\n" +
+        '  return data.filter((version) => semver.satisfies(version, ">=0.2.19"));\n}\n',
+    });
+    const loaded = await sourceReader("penguin-harness main", reader(), workDir);
+    expect(loaded.parse(["0.2.18", "0.2.19", "0.3.0"], "index.json")).toEqual(["0.2.19", "0.3.0"]);
+  });
+
+  it("fails naming an import that neither the checkout nor the checker has", async () => {
+    sources({
+      "plugin/index-document.ts":
+        'import { compatible } from "./compatibility.js";\n' +
+        'import { rule } from "@acme/not-installed";\n' +
+        "export function parsePluginIndex(data: unknown): unknown {\n" +
+        "  return { compatible, rule, data };\n}\n",
+    });
+    const load = sourceReader("penguin-harness main", reader(), workDir);
+    await expect(load).rejects.toThrow(/Could not resolve "\.\/compatibility\.js"/);
+    await expect(load).rejects.toThrow(/Could not resolve "@acme\/not-installed"/);
   });
 });

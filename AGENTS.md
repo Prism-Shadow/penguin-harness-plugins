@@ -41,6 +41,9 @@ syncing the harness's copy is pending on the harness side.
   `@prismshadow/penguin-core/plugin-index`, found on the registry at each run), plus the
   harness's `main` when `HARNESS_MAIN_READER` names a checkout's
   `packages/core/src/plugin/index-document.ts` — CI checks one out into `.harness-main/`.
+  That reader is bundled with every module of the checkout it imports (by the `.js` names its
+  build emits), and the packages it imports come from this checker's own dependencies — the
+  checkout installs none — so CI checks out core's whole `src/`, not the one file.
   CI runs it after the build, `main` included; Deploy and Nightly run it before they publish,
   with the released readers only, so an unreleased harness change never stops publishing.
 - A new field or shape in `index.json` has to be one every listed reader already accepts.
