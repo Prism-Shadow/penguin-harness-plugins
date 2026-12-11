@@ -1,0 +1,18 @@
+name = "@penguinharness/use-llamafactory"
+version = "0.5.0"
+description = "Fine-tune models in the LlamaFactory workbench or through the Agent Skill. Run on NVIDIA GPUs with Docker or the local CLI, or on Ascend NPUs with the local CLI. Follow loss curves, review failures and retrain from the workbench."
+authors = ["Prism-Shadow <https://github.com/Prism-Shadow>"]
+license = "Apache-2.0"
+repository = "https://github.com/Prism-Shadow/penguin-harness-llm-dev"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-llm-dev/tree/use-llamafactory-v0.5.0/plugins/use-llamafactory"
+title = "LlamaFactory"
+title_zh = "LlamaFactory"
+description_zh = "在 LlamaFactory 工作台或通过智能体微调模型。支持 NVIDIA GPU 的 Docker 和本地 CLI，以及昇腾 NPU 的本地 CLI。可在工作台跟踪损失曲线、分析失败原因并重新训练。"
+keywords = ["workbench", "llamafactory", "fine-tuning", "ascend", "linux"]
+categories = ["ai-app-development"]
+owners = ["hiyouga"]
+integrity = "sha512-syCxZMuV0fG+t1vS2sUSubiBCD4YbenwLQ3LShUEVPFwxVPTIx3jPKpKLQB7q06MC4HcNf78Y0TfdEeGowTB4Q=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-llm-dev/releases/download/use-llamafactory-v0.5.0/penguinharness-use-llamafactory-0.5.0.tgz"
