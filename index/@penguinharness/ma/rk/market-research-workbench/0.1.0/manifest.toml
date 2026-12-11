@@ -1,0 +1,18 @@
+name = "@penguinharness/market-research-workbench"
+version = "0.1.0"
+description = "An AI market research and lookahead-free quantitative strategy backtesting workbench: import historical OHLCV data with quality audits, configure strategies via controls or natural language, visualize K-line signals and benchmark curves, and generate ledger-traceable AI research reports."
+authors = ["Huster-LiShuangJia <@Huster-LiShuangJia>"]
+license = "Apache-2.0"
+repository = "https://github.com/Prism-Shadow/penguin-harness-apps"
+homepage = "https://github.com/Huster-LiShuangJia/penguin-harness-apps/tree/0409b639016dff1943e16aebff9273c0d7d4fef9/plugins/market-research-workbench"
+title = "AI Market Research & Backtest Workbench"
+title_zh = "AI 市场投研与策略回测工作台"
+description_zh = "面向量化投研与策略复盘的本地无未来函数回测工作台：支持导入带来源与截止日期元数据的 OHLCV 历史行情并自动完成数据质量审计，内置 DSH 第 10 章中证全指（000985）20/60 日均线案例一键复跑；支持自然语言指令由 PenguinHarness Agent 解析策略参数，提供 K 线买卖信号图、策略与基准净值/回撤对比曲线、完整持有段账本及自动核验可溯源引用的 AI 投研复盘报告。"
+keywords = ["penguin-plugin", "workbench", "backtest", "quant", "market-research"]
+categories = ["office-productivity", "ai-app-development"]
+owners = ["Huster-LiShuangJia"]
+integrity = "sha512-bfKCCDfXs+mOAhvqG/yd3i2gICkAuhtnBf75GqSehnb/7tQDH+GFPyalpP/OUxEipRw4b7W0yMOG4nQby0zTpg=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Huster-LiShuangJia/penguin-harness-apps/releases/download/v0.1.0-market-research-workbench/market-research-workbench-0.1.0.tgz"
