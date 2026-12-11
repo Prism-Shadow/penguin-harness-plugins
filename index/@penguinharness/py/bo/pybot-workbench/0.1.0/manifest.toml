@@ -1,0 +1,18 @@
+name = "@penguinharness/pybot-workbench"
+version = "0.1.0"
+description = "A pure-Python rule-based chatbot self-evolution workbench: chat locally with zero LLM inference, inspect white-box observe/respond/arbiter decision traces, and drive Agent-based rule evolution with regression tests and judge evaluation."
+authors = ["Huster-LiShuangJia <@Huster-LiShuangJia>"]
+license = "Apache-2.0"
+repository = "https://github.com/Prism-Shadow/penguin-harness-apps"
+homepage = "https://github.com/Huster-LiShuangJia/penguin-harness-apps/tree/18b498ef90dfd418bf8f0f415218de84161a9a20/plugins/pybot-workbench"
+title = "PyBot Self-Evolution Workbench"
+title_zh = "纯 Python 规则对话自进化工作台"
+description_zh = "基于纯 Python 标准库三阶段规则引擎（observe → modules.respond → arbiter.choose）的本地对话与白盒透视工作台。支持新建中文/双语模板 Bot 或导入 PyBot 兼容规则包，点击任意回复透视记忆变化、候选竞争、仲裁理由与源码行号，并通过 PenguinHarness Agent 驱动单点坏例修复与批量多轮自进化（含纯标准库 AST 安全检查、单测防退化门控、Judge 评分对比与自动热加载）。"
+keywords = ["penguin-plugin", "workbench", "pybot", "rule-engine", "self-evolution"]
+categories = ["rsi", "software-development"]
+owners = ["Huster-LiShuangJia"]
+integrity = "sha512-pIOH4WzXBMmN6cw84ShPFwmTHZny7unrsW/1RcvpfFRbdt1DFkZ+Nipa7Fc2WosWE4lXOGG4AXnElHBzaf/Sfg=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Huster-LiShuangJia/penguin-harness-apps/releases/download/v0.1.0-pybot-workbench/pybot-workbench-0.1.0.tgz"
