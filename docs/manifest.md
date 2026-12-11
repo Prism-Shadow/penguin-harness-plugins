@@ -3,12 +3,12 @@
 An entry is one package at one version with one content. It is a directory:
 
 ```
-packages/[<@scope>/]<bucket>/<name>/<version>/
+index/[<@scope>/]<bucket>/<name>/<version>/
   manifest.toml
   package-lock.json
 ```
 
-— or `packages/[<@scope>/]<bucket>/<name>/<version>/<key>/` once more than one content
+— or `index/[<@scope>/]<bucket>/<name>/<version>/<key>/` once more than one content
 shares the name and version. The keyless form is the ordinary one: a version has one
 content, and validation refuses a keyless entry beside any other entry of the same name
 and version. The keyed form exists for a store holding an older content beside a fresh
@@ -20,7 +20,7 @@ that length, `3/<first character>` for three characters, and `<characters 1–2>
 many plugins are listed.
 
 The path is not a convention the tooling tolerates — it is checked. It spells the
-package's `name` (`@acme/widgets` lives under `packages/@acme/wi/dg/widgets/` and
+package's `name` (`@acme/widgets` lives under `index/@acme/wi/dg/widgets/` and
 nowhere else), the bucket that name files under, and its `version` — plus, on a keyed
 path, the base64url of the `integrity`'s digest. So a new version is a new directory, a
 new content of one version is another directory beside it, and nothing about a listed
@@ -32,7 +32,7 @@ this repository ignores those two, so it is a store without package data and a s
 is a checkout of it with the data filled in.
 
 Unknown keys are rejected. A typo in a key name is a mistake we would rather report than
-silently ignore. Nothing else may live under `packages/`.
+silently ignore. Nothing else may live under `index/` (legacy `packages/<entry>/` PRs are temporarily accepted during migration; new PRs must commit under `index/`).
 
 ## Fields
 
@@ -74,10 +74,10 @@ kind = "github"
 url = "https://github.com/acme/widgets/releases/download/v1.2.3/widgets-1.2.3.tgz"
 ```
 
-| Key    | Required            | Rule                                                                               |
-| ------ | ------------------- | ---------------------------------------------------------------------------------- |
-| `kind` | yes                 | Lowercase alphanumeric with hyphens, at most 20 characters. `npm` is the registry. |
-| `url`  | unless `kind="npm"` | `https://` URL of the tarball as the channel serves it. Must be absent for `npm`.  |
+| Key    | Required            | Rule                                                                                   |
+| ------ | ------------------- | -------------------------------------------------------------------------------------- |
+| `kind` | yes                 | Lowercase alphanumeric with hyphens, at most 20 characters. `npm` is the registry.     |
+| `url`  | unless `kind="npm"` | `https://` URL of the tarball as the channel serves it. Omitted for `npm` (see below). |
 
 Kinds and URLs must not repeat, and there is at most one `npm` channel. An entry with an
 `npm` channel carries a `package-lock.json` and is checked against the registry —
@@ -86,6 +86,13 @@ checked by fetching its tarball, hashing it against `integrity`, installing it (
 disabled) and running the same static probe on it. An entry need not have an `npm`
 channel at all; it must have some channel, because an installable-from-nowhere entry is
 not listable.
+
+In the published `index.json`, every channel carries a `url`. The npm channel's is written by
+the build: the registry's tarball address of exactly the entry's name and version
+(`https://registry.npmjs.org/@acme/widgets/-/widgets-1.2.3.tgz`), the address the registry
+reports as `dist.tarball` — which `pnpm check-npm` compares it with. A harness installs an npm
+channel by name and ignores the address; it is there because PenguinHarness 0.2.19 refuses the
+whole index when any channel has no `url`.
 
 ## The lock
 
@@ -140,21 +147,27 @@ old one.
 ## What is checked, and where
 
 **Offline** (`pnpm validate`): every rule in the table above, the lock's shape, and
-that nothing but entries lives under `packages/`; plus the change-level rules — no moved
+that nothing but entries lives under `index/`; plus the change-level rules — no moved
 entries (a maintainer may carry a schema migration that moves them), no deletions in
 place of a yank, only a name's owners may add entries under it, and only an entry's
 owners may edit it.
 
 **Against npm** (`pnpm check-npm`): the version exists and is not deprecated; license,
 description and repository match the published package; installing the lock yields a
-package of at most 64 MiB. A JavaScript plugin must expose an ESM entry with an `activate`
-export. A resource-only package can instead declare Skills, a hook package or workbenches in its
+package of at most 64 MiB. A JavaScript plugin must expose an ESM entry. A resource-only package (no `main`, no root `exports` entry — `exports` may still map subpaths such as `./format` — and no root `index.js`) can instead declare Skills, a hook package or workbenches in its
 generated `ifaces.json`. The check follows registered modules to verify their declared
 Skill files, hook command files, workbench manifests, TypeScript entry points, and local iframe pages.
 A hook package declares a dated version and at least one package-local command at a host-supported
 hook point (`stop`, `pre_tool_use` or `user_prompt`).
 
-That last check is **static**: the install runs no scripts and the entry file is read,
+**Against the harness** (`pnpm check-harness`, after `pnpm build`): the built `index.json` is
+parsed by the index reader of every PenguinHarness release from the floor in
+`src/harness-readers.ts` up — each release's own published `@prismshadow/penguin-core/plugin-index`
+— and, on pull requests, by the harness's `main` branch. A harness refuses the whole document over
+a single row it does not accept, so any reader refusing it fails CI, and the Deploy and Nightly
+workflows run the same check with the released readers before they replace the published index.
+
+That last npm check is **static**: the install runs no scripts and the entry file is read,
 never imported. Executing submitted code in CI would hand every contributor a shell on
 the machine that publishes this index. If your plugin is bundled in a way that hides the
 export from a source-level read, say so in the pull request.
