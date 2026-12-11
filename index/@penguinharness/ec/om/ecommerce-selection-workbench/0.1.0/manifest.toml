@@ -1,0 +1,18 @@
+name = "@penguinharness/ecommerce-selection-workbench"
+version = "0.1.0"
+description = "Import product operations and review datasets with row/column validation, compare unit economics and promotion break-even thresholds, and generate ledger-traceable AI pain-point clustering, SKU selection, and selling-point copy."
+authors = ["Huster-LiShuangJia <@Huster-LiShuangJia>"]
+license = "Apache-2.0"
+repository = "https://github.com/Prism-Shadow/penguin-harness-apps"
+homepage = "https://github.com/Huster-LiShuangJia/penguin-harness-apps/tree/5d0f864b709d6f2fc6fd1363afb8b9f63336e9b2/plugins/ecommerce-selection-workbench"
+title = "AI E-Commerce Selection & Strategy"
+title_zh = "AI 电商选品与策略分析"
+description_zh = "导入商品经营表与用户评论并按行列自动校验，横向对比毛利、库存周转与促销保本增幅，并借助 Agent 生成可溯源至具体 SKU 指标与评论编号的痛点聚类、选品推荐与卖点文案。"
+keywords = ["penguin-plugin", "workbench", "ecommerce", "pricing", "product-selection"]
+categories = ["office-productivity", "ai-app-development"]
+owners = ["Huster-LiShuangJia"]
+integrity = "sha512-+NOOgFHhJKKLujFimjKHwsDE4p3fFVFk0quR9rhV+rTcD8ofLlVCQNxfNA0VqtU5cVH0eRSMy0U+a2L1lhvYNA=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Huster-LiShuangJia/penguin-harness-apps/releases/download/v0.1.0-ecommerce-selection-workbench/ecommerce-selection-workbench-0.1.0.tgz"
