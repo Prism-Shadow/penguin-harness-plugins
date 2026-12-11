@@ -1,0 +1,18 @@
+name = "@penguinharness/short-drama-studio"
+version = "0.1.0"
+description = "Create and confirm a short drama storyboard, generate per-shot images and videos with project models or uploaded reference pictures, and export the episode as MP4."
+authors = ["Prism-Shadow <https://github.com/Prism-Shadow>"]
+license = "Apache-2.0"
+repository = "https://github.com/Prism-Shadow/penguin-harness-apps"
+homepage = "https://github.com/lzh368/penguin-harness-apps/tree/1714acdaea8fab37f8558022ad97b0b49100adca/plugins/short-drama-studio"
+title = "AI Short Drama Studio"
+title_zh = "AI 短剧分镜与视频工作台"
+description_zh = "面向单集短剧创作的可视化分镜与视频生成工作台：内置《纸箱小屋》完整示例剧集，支持 AI 自动拆解剧本生成角色外观一致性锚点、场景光影设定与逐镜分镜表，可逐镜选择 Penguin Go 等项目图像和视频模型，给支持图像输入的模型上传参考图，也支持火山方舟 Seedance、MiniMax H3 和本地 FFmpeg，支持单镜头无损修改重做与可播放 MP4 成片合成导出。"
+keywords = ["penguin-plugin", "penguinharness", "skills", "workbench", "short-drama"]
+categories = ["entertainment", "ai-app-development"]
+owners = ["lzh368", "hiyouga"]
+integrity = "sha512-PUfgP3Nrty7/wSaWCFHKaPi576JUb5RPR1hsqs4AM2mnJizL7Ycs7U77R1gZSpxjN70dJGAH5mRIUHor/1ST4w=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/lzh368/penguin-harness-apps/releases/download/v0.1.0-short-drama-studio/short-drama-studio-0.1.0.tgz"
