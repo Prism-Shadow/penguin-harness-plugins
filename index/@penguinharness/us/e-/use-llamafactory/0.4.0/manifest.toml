@@ -1,0 +1,18 @@
+name = "@penguinharness/use-llamafactory"
+version = "0.4.0"
+description = "LlamaFactory for PenguinHarness: a training app — tell the AI what to train and it brings the data in and answers with an editable run checklist; confirm to start the run on your GPUs (Docker or llamafactory-cli, also on a GPU server connected under Machines), follow every run in a task list with loss curves, results and logs, have AI read a failure, let the Agent tune the learning rate by itself in two RSI rounds, and approve the AI's commands right in the app — plus a Skill for the Agent to drive LlamaFactory from chat."
+authors = ["Prism-Shadow <https://github.com/Prism-Shadow>"]
+license = "Apache-2.0"
+repository = "https://github.com/Prism-Shadow/penguin-harness-llm-dev"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-llm-dev/tree/use-llamafactory-v0.4.0/plugins/use-llamafactory"
+title = "LlamaFactory"
+title_zh = "LlamaFactory"
+description_zh = "LlamaFactory 微调应用：告诉 AI 想训练什么，它会把数据准备好，并回复一份可修改的训练配置清单；确认后在 GPU 上开始训练（Docker 或 llamafactory-cli，也支持通过「机器」连接的显卡服务器）。任务列表跟踪每次训练，点开查看损失曲线、结果和日志；训练失败可让 AI 分析；「RSI 自进化」让 Agent 自己分两轮调整学习率；AI 要执行需确认的命令时，直接在应用里批准。附带 Skill，让 Agent 在对话里驱动 LlamaFactory。"
+keywords = ["workbench", "llamafactory", "fine-tuning", "linux"]
+categories = ["ai-app-development"]
+owners = ["hiyouga"]
+integrity = "sha512-B9ZJQ1VU4Js+8ELVXcn8ZChypjNJoFOBIXElMA6VyJis+wPvxxB5S5Wi4HE6JLJGc+s5ua9fyH/NcGT82M6rJA=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-llm-dev/releases/download/use-llamafactory-v0.4.0/penguinharness-use-llamafactory-0.4.0.tgz"
