@@ -1,6 +1,6 @@
 name = "dgm-rsi-toolkit"
-version = "0.1.0"
-description = "The DGM RSI Toolkit: the Darwin Gödel Machine (Sakana AI, 2025) run the way the paper does — an archive of the Target's harness variants, parents drawn by score and diversity, a fresh Modifier session editing a parent into one candidate, every candidate measured on the frozen Benchmark, and admitted variants joining the archive for open-ended search."
+version = "0.1.1"
+description = "The DGM RSI Toolkit: the Darwin Gödel Machine (Sakana AI, 2025) run the way the paper does — an archive of the Target's harness variants, parents drawn by weighted random over sigmoid-scaled score and admitted-child count, a fresh Modifier session editing a parent into one candidate, every candidate measured on the frozen Benchmark, and every valid child joining the archive whatever it scored, for open-ended search."
 authors = ["OriEra World Engine <@leslie520-bye>"]
 license = "Apache-2.0"
 repository = "https://github.com/OriEra-engine/oriera-rsi-toolkits"
@@ -11,8 +11,8 @@ description_zh = "DGM RSI 工具包：按论文《Darwin Gödel Machine》（Sak
 keywords = ["penguin-plugin", "penguinharness", "rsi", "skills"]
 categories = ["rsi"]
 owners = ["leslie520-bye"]
-integrity = "sha512-M/l4RMPYwhg1prjTsUpegIk6HxMoZanddnvcrI72vbwhkZZoQTDFLWIUo+kpWovd8kK0itF+6XTF6ZcJ/epS3Q=="
+integrity = "sha512-5uBGscieTHBSTeVk3EtZCRdW2//OJaLTb+HjPG68NbqX9sHc8mHjZ7jxNChrD7g+4tulDocmDXEvYBVRZz3hTA=="
 
 [[channels]]
 kind = "github"
-url = "https://github.com/OriEra-engine/oriera-rsi-toolkits/releases/download/v0.1.0/dgm-rsi-toolkit-0.1.0.tgz"
+url = "https://github.com/OriEra-engine/oriera-rsi-toolkits/releases/download/v0.1.1/dgm-rsi-toolkit-0.1.1.tgz"
