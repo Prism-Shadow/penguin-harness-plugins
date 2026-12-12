@@ -1,0 +1,18 @@
+name = "@penguinharness/camera-trajectory"
+version = "0.9.26"
+description = "Track scene and pelvis-relative camera motion from video or PNG sequences, register standing ground when observable, and export Blender animations."
+authors = ["Prism-Shadow <https://github.com/Prism-Shadow>"]
+license = "Apache-2.0"
+repository = "https://github.com/Prism-Shadow/penguin-harness-camera-traj-exp"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-camera-traj-exp/tree/v0.9.26"
+title = "Camera Trajectory"
+title_zh = "相机轨迹反求"
+description_zh = "从视频或 PNG 序列反求场景机位和相机相对人物腰部的运动，在可观测时配准站立地面，并导出 Blender 动画。"
+keywords = ["camera-tracking", "blender", "linux", "macos", "windows"]
+categories = ["utilities"]
+owners = ["hiyouga"]
+integrity = "sha512-68VZ3DEpV9Pik9pgn2x1q48lh2FWMQYsg46bGY3T7KFRHnFWjRsD2TGhGQsA1fKNoTA2Ta/ZRTLUOH/CAyLHhw=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-camera-traj-exp/releases/download/v0.9.26/penguinharness-camera-trajectory-0.9.26.tgz"

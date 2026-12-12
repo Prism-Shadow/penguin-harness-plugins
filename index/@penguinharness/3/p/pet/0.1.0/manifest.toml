@@ -1,0 +1,19 @@
+name = "@penguinharness/pet"
+version = "0.1.0"
+description = "The pet plugin: a small companion the web app mounts as a first-class Web UI Module (`PetWebModule`), with `penguin pet` commands and its state in the server's shared store."
+authors = [ "Prism-Shadow <https://github.com/Prism-Shadow>" ]
+license = "Apache-2.0"
+repository = "https://github.com/Prism-Shadow/penguin-harness-pet"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-pet/tree/v0.1.0/plugins/pet"
+title = "Pet"
+title_zh = "宠物"
+description_zh = "Web App 里的小同伴，以一等公民 Web UI 模块挂载舞台层与页面，自带 `penguin pet` 命令行（喂食、起名、说话、看状态），状态保存在服务器的共享存储中。"
+keywords = [ "penguin-plugin", "penguinharness", "pet" ]
+categories = [ "entertainment" ]
+owners = [ "Myriad-Dreamin", "hiyouga" ]
+integrity = "sha512-2T7tDtkCIi7cmb3FAWdAzALs/LYHajNQW6oDCVlYdhQYpEqCJtukZvJDRE8zV4gCSVtCxutcBBWBMZE5f0Rzaw=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-pet/releases/download/v0.1.0/penguinharness-pet-0.1.0.tgz"
+
