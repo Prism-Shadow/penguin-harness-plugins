@@ -1,0 +1,19 @@
+name = "@penguinharness/use-claude-code"
+version = "0.2.19-rc.2"
+description = "Run Claude Code on a remote host over SSH: one-shot headless runs, the interactive TUI in a remote tmux, and multi-turn sessions. Hosts and credentials come from you or the vault, never hard-coded."
+authors = [ "Prism-Shadow <https://github.com/Prism-Shadow>" ]
+license = "Apache-2.0"
+repository = "https://github.com/Prism-Shadow/penguin-harness-apps"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-apps/tree/use-claude-code-v0.2.19-rc.2/plugins/use-claude-code"
+title = "Remote Claude Code"
+title_zh = "远程操控 Claude Code"
+description_zh = "通过 SSH 在远程主机上运行 Claude Code：单次 headless 运行、远程 tmux 里的交互界面与多轮会话。主机与凭据由你提供或取自保险库，从不写死。"
+keywords = [ "penguin-plugin", "penguinharness", "skills" ]
+categories = [ "software-development" ]
+owners = [ "hiyouga" ]
+integrity = "sha512-FjprFpD6e2Avqv2vHczJGxxCCElaMvpDNdcKyx+0cC1X9AHmxttAFOAdS1rSf4FG4YT/4JsfwCwt1m+4GKBqgg=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-apps/releases/download/use-claude-code-v0.2.19-rc.2/use-claude-code-0.2.19-rc.2.tgz"
+
