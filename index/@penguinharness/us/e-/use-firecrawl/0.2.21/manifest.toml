@@ -1,0 +1,19 @@
+name = "@penguinharness/use-firecrawl"
+version = "0.2.21"
+description = "Search the web and turn pages, public PDFs included, into clean Markdown with the Firecrawl API. The API key stays in the vault."
+authors = [ "Prism-Shadow <https://github.com/Prism-Shadow>" ]
+license = "Apache-2.0"
+repository = "https://github.com/Prism-Shadow/penguin-harness-apps"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-apps/tree/use-firecrawl-v0.2.21/plugins/use-firecrawl"
+title = "Firecrawl Search"
+title_zh = "Firecrawl 搜索"
+description_zh = "用 Firecrawl API 搜索网络，把网页（包括公开 PDF）转成干净的 Markdown。API key 保存在保险库中。"
+keywords = [ "penguin-plugin", "penguinharness", "skills" ]
+categories = [ "office-productivity" ]
+owners = [ "hiyouga" ]
+integrity = "sha512-HPgR/AW1vIYqpxU+a056TBXSWc4GfEC77OUY6cinei3KAzzgiHYBI96F9he8dic+7qKiBF4zdKxaFFsjkxVbcw=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-apps/releases/download/use-firecrawl-v0.2.21/use-firecrawl-0.2.21.tgz"
+
