@@ -1,0 +1,19 @@
+name = "@penguinharness/inklens"
+version = "0.1.0"
+description = "A desk for documents, tables and interviews: segment Chinese text, count and co-occur keywords, code with a codebook and inter-coder reliability, run survey statistics, and export publication-ready charts and reports. Statistics and charts are computed in the page."
+authors = [ "zhaozhao1220yy <https://github.com/zhaozhao1220yy>" ]
+license = "Apache-2.0"
+repository = "https://github.com/Prism-Shadow/penguin-harness-apps"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-apps/tree/inklens-v0.1.0/plugins/inklens"
+title = "InkLens · Research Data Desk"
+title_zh = "墨析 · 科研数据分析台"
+description_zh = "文科科研的文献与文本分析工作台：导入表格、文献或粘贴文本，做中文分词、词频与共现、编码本与双人信度、问卷统计，配好可编辑的科研图表并导出报告。"
+keywords = [ "penguin-plugin", "workbench", "research", "charts", "text-analysis" ]
+categories = [ "office-productivity" ]
+owners = [ "zzzzyh0302", "hiyouga" ]
+integrity = "sha512-X9eNG4i2AaXEqCrd7UArV4flqFumzI9chH7n91Ic7mP7bHlfodDqf0vDFz7XrJ/skHqHA2xHyVt5mW7+Ku9bTQ=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-apps/releases/download/inklens-v0.1.0/inklens-0.1.0.tgz"
+
