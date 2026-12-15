@@ -1,0 +1,19 @@
+name = "@penguinharness/humanizer"
+version = "0.2.19-rc.2"
+description = "Rewrite prose in any language so it reads like edited human writing rather than default AI output, with a catalogue of AI-writing tells and cue files for six languages."
+authors = [ "Prism-Shadow <https://github.com/Prism-Shadow>" ]
+license = "Apache-2.0"
+repository = "https://github.com/Prism-Shadow/penguin-harness-apps"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-apps/tree/humanizer-v0.2.19-rc.2/plugins/humanizer"
+title = "Humanizer"
+title_zh = "去 AI 味写作"
+description_zh = "把任何语言的文字改写成经过编辑的人类文字，而非默认的 AI 腔调。附带 AI 写作痕迹清单与六种语言的提示文件。"
+keywords = [ "penguin-plugin", "penguinharness", "skills" ]
+categories = [ "office-productivity" ]
+owners = [ "hiyouga" ]
+integrity = "sha512-McN837PPLhQSukBmF5nKCUvjXHyAu7WZ5RSd/bLALDl2NFWJHgcw2nlrficR5+uNUYdiOSBLJcABwh8k/nUOKQ=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-apps/releases/download/humanizer-v0.2.19-rc.2/humanizer-0.2.19-rc.2.tgz"
+
