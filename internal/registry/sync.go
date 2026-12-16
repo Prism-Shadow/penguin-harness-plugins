@@ -199,7 +199,7 @@ func planHotBlobs(entries []Entry, perPkg int) []hotTarget {
 				continue
 			}
 			seen[key] = struct{}{}
-			out = append(out, hotTarget{e.Name, e.Version, e.Integrity, key, prioritizeChannels(e.Channels), e.Icon != "" || e.Readme != ""})
+			out = append(out, hotTarget{e.Name, e.Version, e.Integrity, key, prioritizeChannels(e.Channels), e.Icon != "" || e.Readme != "" || e.ColorIcon != ""})
 		}
 	}
 	return out
