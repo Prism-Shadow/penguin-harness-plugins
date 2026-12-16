@@ -8,15 +8,15 @@ Pull Request 在 `index/` 下提交清单条目；CI 完成校验后构建静态
 
 ## 公开端点
 
-| 入口                             | 地址                                                                                           | 用途                                                                                        |
-| -------------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| **概览首页**                     | <https://plugins.penguin.ooo/>                                                                 | 线上客观数据视图（`/index/v1/index.json` 体积、条目数、各包 `.tgz` 大小、占比与更新时间）。 |
-| **规范索引（`v1`）**             | <https://plugins.penguin.ooo/index/v1/index.json>                                              | 生产插件索引（`v1`，当前默认版本）。                                                        |
-| **展示资产**                     | `https://plugins.penguin.ooo/assets/<name>/<version>/{icon.svg,README.md}`                     | 仅从通过 SHA-512 校验的 tarball 中提取的 `icon.svg` 与 `README.md`。                        |
-| **Blob 服务（`v1`）**            | `https://plugins.penguin.ooo/blob/v1/sha512:<safeBase64>`                                      | 单一规范内容寻址包体端点（支持 HTTP `Range`，不设 `.tgz` 后缀别名以防 CDN 缓存分裂）。      |
-| **健康检查**                     | <https://plugins.penguin.ooo/healthz>                                                          | 服务健康状态、索引新鲜度与热缓存遥测（就绪探针见 `/readyz`）。                              |
-| **GitHub Pages（纯静态 `v1`）**  | <https://prism-shadow.github.io/penguin-harness-plugins/index/v1/index.json>                   | 纯静态 `v1` 镜像，直接验证零后端自托管可行性。                                              |
-| **GitHub Releases（`nightly`）** | <https://github.com/Prism-Shadow/penguin-harness-plugins/releases/download/nightly/index.json> | 定时刷新的权威 Release 资产索引。                                                           |
+| 入口                             | 地址                                                                                           | 用途                                                                                                             |
+| -------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| **概览首页**                     | <https://plugins.penguin.ooo/>                                                                 | 线上客观数据视图（`/index/v1/index.json` 体积、条目数、各包 `.tgz` 大小、占比与更新时间）。                      |
+| **规范索引（`v1`）**             | <https://plugins.penguin.ooo/index/v1/index.json>                                              | 生产插件索引（`v1`，当前默认版本）。                                                                             |
+| **展示资产**                     | `https://plugins.penguin.ooo/assets/<name>/<version>/{icon.svg,README.md,color-icon.svg}`      | 仅从通过 SHA-512 校验的 tarball 中提取的 `icon.svg`、`README.md` 与 `color-icon.svg`（全彩图标，至多 256 KiB）。 |
+| **Blob 服务（`v1`）**            | `https://plugins.penguin.ooo/blob/v1/sha512:<safeBase64>`                                      | 单一规范内容寻址包体端点（支持 HTTP `Range`，不设 `.tgz` 后缀别名以防 CDN 缓存分裂）。                           |
+| **健康检查**                     | <https://plugins.penguin.ooo/healthz>                                                          | 服务健康状态、索引新鲜度与热缓存遥测（就绪探针见 `/readyz`）。                                                   |
+| **GitHub Pages（纯静态 `v1`）**  | <https://prism-shadow.github.io/penguin-harness-plugins/index/v1/index.json>                   | 纯静态 `v1` 镜像，直接验证零后端自托管可行性。                                                                   |
+| **GitHub Releases（`nightly`）** | <https://github.com/Prism-Shadow/penguin-harness-plugins/releases/download/nightly/index.json> | 定时刷新的权威 Release 资产索引。                                                                                |
 
 > **协议状态：** 当前生产环境统一使用 `v1`（`/index/v1/index.json`）。`plugins.penguin.ooo` 上已挂出的
 > `v2` 稀疏端点（`/index/v2/catalog.json`、`/index/v2/pkg/<name>.json`、`/index/v2/meta/<name>.json`）
@@ -102,6 +102,7 @@ Harness 会话中直接使用内置提交 Skill（[docs/submitting-with-a-skill.
 - 请求时携带 `Accept-Encoding: zstd, gzip` 与 `If-None-Match`（`ETag`）条件缓存头。
 - 忽略未知的可选字段（新增可选字段始终保持向后兼容）。
 - 解压前必须对下载的 Tarball 字节校验 `integrity`（SHA-512），不一致则拒绝安装。
+- 包根目录带有全彩图标（`color-icon.svg`，至多 256 KiB）的条目会携带 `colorIcon`（该文件的服务地址）与 `colorIconIntegrity`（恰为这些字节的 `sha512-<base64>`）；绘制前须按后者校验字节。不带全彩图标的包两个字段都不出现。
 
 ## 自托管镜像服务
 

@@ -1,15 +1,19 @@
 /**
- * The asset cache the published tree carries: each listed entry's `icon.svg` and
- * `README.md`, read out of the one tarball the entry's manifest pins and served from this
- * site.
+ * The asset cache the published tree carries: each listed entry's `icon.svg`, `README.md`
+ * and `color-icon.svg`, read out of the one tarball the entry's manifest pins and served from
+ * this site.
  *
  * - A tarball whose bytes are not what the manifest's `integrity` names is refused, and
  *   the refusal names the entry: the cache must hold the package's own files, not
  *   whatever answered the URL.
- * - The files come from the package root (`package/icon.svg`, `package/README.md`); a
- *   package that ships neither yields neither.
- * - The cache is content-addressed by name and version: a second call for an entry whose
- *   files are already cached fetches nothing.
+ * - The files come from the package root (`package/icon.svg`, `package/README.md`,
+ *   `package/color-icon.svg`); a package that ships none yields none.
+ * - The colour icon is served with the sha512 of its served bytes, and only up to 256 KiB:
+ *   a larger one is not served at all.
+ * - The cache is addressed by name and version: a second call for an entry whose files are
+ *   already cached fetches nothing, while an entry cached before the colour icon was
+ *   extracted fetches its tarball once more and gains it.
+ * - The published tree holds the extracted files and nothing of the cache's own.
  * - The tarball comes from the first channel that names an address; an entry with only the
  *   npm channel is fetched from the registry's address of its name and version.
  */
@@ -19,7 +23,7 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { filesUnder, packArchive, type Manifest } from "@prismshadow/penguin-plugin-index";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { PAGES_BASE_URL, collectAssets } from "./assets.js";
+import { PAGES_BASE_URL, collectAssets, publishAssets } from "./assets.js";
 
 const MANIFEST: Manifest = {
   name: "@acme/widgets",
@@ -59,6 +63,11 @@ function serving(body: Buffer): { fetch: typeof fetch; calls: { url: string }[] 
 
 const sha512 = (bytes: Uint8Array) =>
   `sha512-${createHash("sha512").update(bytes).digest("base64")}`;
+
+/** An SVG document of exactly `bytes` bytes. */
+const svgOfSize = (bytes: number) => `<svg>${" ".repeat(bytes - "<svg></svg>".length)}</svg>`;
+
+const COLOR_ICON = `<svg xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" fill="#f4a"/></svg>`;
 
 describe("collectAssets", () => {
   let cache: string;
@@ -139,5 +148,108 @@ describe("collectAssets", () => {
       readme: `${PAGES_BASE_URL}/assets/@acme/widgets/1.2.3/README.md`,
     });
     expect(calls).toHaveLength(1);
+  });
+
+  describe("the colour icon", () => {
+    it("publishes the package's color-icon.svg with the sha512 of the bytes it serves", async () => {
+      const bytes = await tarballOf({
+        "icon.svg": "<svg></svg>",
+        "color-icon.svg": COLOR_ICON,
+        "package.json": '{"name":"@acme/widgets"}',
+      });
+      const manifest = { ...MANIFEST, integrity: sha512(bytes) };
+      const assets = await collectAssets(manifest, cache, { fetchImpl: serving(bytes).fetch });
+      expect(assets).toEqual({
+        icon: `${PAGES_BASE_URL}/assets/@acme/widgets/1.2.3/icon.svg`,
+        colorIcon: `${PAGES_BASE_URL}/assets/@acme/widgets/1.2.3/color-icon.svg`,
+        colorIconIntegrity: sha512(Buffer.from(COLOR_ICON)),
+      });
+      const served = fs.readFileSync(path.join(cache, "@acme/widgets/1.2.3/color-icon.svg"));
+      expect(served.toString("utf8")).toBe(COLOR_ICON);
+      expect(sha512(served)).toBe(assets.colorIconIntegrity);
+    });
+
+    it("publishes neither colour-icon field for a package without color-icon.svg", async () => {
+      const bytes = await tarballOf({ "icon.svg": "<svg></svg>", "README.md": "# Widgets" });
+      const manifest = { ...MANIFEST, integrity: sha512(bytes) };
+      const assets = await collectAssets(manifest, cache, { fetchImpl: serving(bytes).fetch });
+      expect(assets.icon).toBeDefined();
+      expect(assets).not.toHaveProperty("colorIcon");
+      expect(assets).not.toHaveProperty("colorIconIntegrity");
+    });
+
+    it("serves one of at most 256 KiB and drops a larger one, keeping the package's other files", async () => {
+      const atCap = await tarballOf({ "color-icon.svg": svgOfSize(256 * 1024) });
+      const atCapAssets = await collectAssets({ ...MANIFEST, integrity: sha512(atCap) }, cache, {
+        fetchImpl: serving(atCap).fetch,
+      });
+      expect(atCapAssets.colorIconIntegrity).toBe(sha512(Buffer.from(svgOfSize(256 * 1024))));
+
+      const over = await tarballOf({
+        "icon.svg": "<svg></svg>",
+        "color-icon.svg": svgOfSize(256 * 1024 + 1),
+      });
+      const overAssets = await collectAssets(
+        { ...MANIFEST, version: "1.2.4", integrity: sha512(over) },
+        cache,
+        { fetchImpl: serving(over).fetch },
+      );
+      expect(overAssets).toEqual({ icon: `${PAGES_BASE_URL}/assets/@acme/widgets/1.2.4/icon.svg` });
+      expect(fs.existsSync(path.join(cache, "@acme/widgets/1.2.4/color-icon.svg"))).toBe(false);
+    });
+
+    it("reaches an entry cached before colour icons were extracted, fetching its tarball once", async () => {
+      // What a build from before colour icons left behind: the icon and readme, nothing else.
+      const dir = path.join(cache, "@acme/widgets/1.2.3");
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(path.join(dir, "icon.svg"), "<svg></svg>");
+      fs.writeFileSync(path.join(dir, "README.md"), "# Widgets");
+
+      const bytes = await tarballOf({
+        "icon.svg": "<svg></svg>",
+        "README.md": "# Widgets",
+        "color-icon.svg": COLOR_ICON,
+      });
+      const manifest = { ...MANIFEST, integrity: sha512(bytes) };
+      const { fetch, calls } = serving(bytes);
+      const rebuilt = await collectAssets(manifest, cache, { fetchImpl: fetch });
+      expect(rebuilt.colorIcon).toBe(`${PAGES_BASE_URL}/assets/@acme/widgets/1.2.3/color-icon.svg`);
+      expect(rebuilt.colorIconIntegrity).toBe(sha512(Buffer.from(COLOR_ICON)));
+      expect(calls).toHaveLength(1);
+
+      expect(await collectAssets(manifest, cache, { fetchImpl: fetch })).toEqual(rebuilt);
+      expect(calls).toHaveLength(1);
+    });
+  });
+});
+
+describe("publishAssets", () => {
+  let cache: string;
+  let out: string;
+  beforeEach(() => {
+    cache = fs.mkdtempSync(path.join(os.tmpdir(), "penguin-assets-cache-"));
+    out = fs.mkdtempSync(path.join(os.tmpdir(), "penguin-assets-out-"));
+  });
+  afterEach(() => {
+    fs.rmSync(cache, { recursive: true, force: true });
+    fs.rmSync(out, { recursive: true, force: true });
+  });
+
+  it("publishes exactly the package's extracted files, nothing of the cache's own", async () => {
+    const bytes = await tarballOf({
+      "icon.svg": "<svg></svg>",
+      "README.md": "# Widgets",
+      "color-icon.svg": COLOR_ICON,
+      "package.json": '{"name":"@acme/widgets"}',
+    });
+    await collectAssets({ ...MANIFEST, integrity: sha512(bytes) }, cache, {
+      fetchImpl: serving(bytes).fetch,
+    });
+    publishAssets(cache, path.join(out, "assets"));
+    expect(fs.readdirSync(path.join(out, "assets/@acme/widgets/1.2.3")).sort()).toEqual([
+      "README.md",
+      "color-icon.svg",
+      "icon.svg",
+    ]);
   });
 });

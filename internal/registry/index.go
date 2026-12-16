@@ -34,23 +34,25 @@ type Channel struct {
 }
 
 type Entry struct {
-	Name          string    `json:"name"`
-	Version       string    `json:"version"`
-	Title         string    `json:"title,omitempty"`
-	TitleZh       string    `json:"titleZh,omitempty"`
-	Description   string    `json:"description"`
-	DescriptionZh string    `json:"descriptionZh,omitempty"`
-	Authors       []string  `json:"authors"`
-	License       string    `json:"license"`
-	Repository    string    `json:"repository,omitempty"`
-	Homepage      string    `json:"homepage,omitempty"`
-	Readme        string    `json:"readme,omitempty"`
-	Icon          string    `json:"icon,omitempty"`
-	Keywords      []string  `json:"keywords,omitempty"`
-	Categories    []string  `json:"categories,omitempty"`
-	Integrity     string    `json:"integrity"`
-	Channels      []Channel `json:"channels"`
-	UpdatedAt     int64     `json:"updatedAt,omitempty"`
+	Name               string    `json:"name"`
+	Version            string    `json:"version"`
+	Title              string    `json:"title,omitempty"`
+	TitleZh            string    `json:"titleZh,omitempty"`
+	Description        string    `json:"description"`
+	DescriptionZh      string    `json:"descriptionZh,omitempty"`
+	Authors            []string  `json:"authors"`
+	License            string    `json:"license"`
+	Repository         string    `json:"repository,omitempty"`
+	Homepage           string    `json:"homepage,omitempty"`
+	Readme             string    `json:"readme,omitempty"`
+	Icon               string    `json:"icon,omitempty"`
+	ColorIcon          string    `json:"colorIcon,omitempty"`
+	ColorIconIntegrity string    `json:"colorIconIntegrity,omitempty"`
+	Keywords           []string  `json:"keywords,omitempty"`
+	Categories         []string  `json:"categories,omitempty"`
+	Integrity          string    `json:"integrity"`
+	Channels           []Channel `json:"channels"`
+	UpdatedAt          int64     `json:"updatedAt,omitempty"`
 }
 
 // StaticDoc holds a pre-serialized JSON document and its strong ETag for /index/v1 and /index/v2 endpoints.
@@ -84,19 +86,21 @@ type V2PkgManifest struct {
 }
 
 type V2PkgMeta struct {
-	Name          string   `json:"name"`
-	Title         string   `json:"title,omitempty"`
-	TitleZh       string   `json:"titleZh,omitempty"`
-	Description   string   `json:"description"`
-	DescriptionZh string   `json:"descriptionZh,omitempty"`
-	Icon          string   `json:"icon,omitempty"`
-	Homepage      string   `json:"homepage,omitempty"`
-	Repository    string   `json:"repository,omitempty"`
-	Readme        string   `json:"readme,omitempty"`
-	Authors       []string `json:"authors"`
-	License       string   `json:"license"`
-	Keywords      []string `json:"keywords,omitempty"`
-	Categories    []string `json:"categories,omitempty"`
+	Name               string   `json:"name"`
+	Title              string   `json:"title,omitempty"`
+	TitleZh            string   `json:"titleZh,omitempty"`
+	Description        string   `json:"description"`
+	DescriptionZh      string   `json:"descriptionZh,omitempty"`
+	Icon               string   `json:"icon,omitempty"`
+	ColorIcon          string   `json:"colorIcon,omitempty"`
+	ColorIconIntegrity string   `json:"colorIconIntegrity,omitempty"`
+	Homepage           string   `json:"homepage,omitempty"`
+	Repository         string   `json:"repository,omitempty"`
+	Readme             string   `json:"readme,omitempty"`
+	Authors            []string `json:"authors"`
+	License            string   `json:"license"`
+	Keywords           []string `json:"keywords,omitempty"`
+	Categories         []string `json:"categories,omitempty"`
 }
 
 type AllowedBlob struct {
@@ -166,8 +170,8 @@ func BuildSnapshot(raw []byte, allowLoopback bool) (*Snapshot, error) {
 }
 
 // BuildSnapshotWithBase parses and validates index.json, optionally rewriting ONLY display asset URLs
-// (icon and readme) to <publicBaseURL>/assets/<name>/<version>/{icon.svg,README.md}.
-// Name, version, integrity, and channels are never modified.
+// (icon, readme and colorIcon) to <publicBaseURL>/assets/<name>/<version>/{icon.svg,README.md,color-icon.svg}.
+// Name, version, integrity, colorIconIntegrity, and channels are never modified.
 func BuildSnapshotWithBase(raw []byte, allowLoopback bool, publicBaseURL string) (*Snapshot, error) {
 	trimmed := bytes.TrimSpace(raw)
 	if len(trimmed) == 0 || trimmed[0] != '[' {
@@ -180,7 +184,7 @@ func BuildSnapshotWithBase(raw []byte, allowLoopback bool, publicBaseURL string)
 
 	byURL := make(map[string]AllowedBlob, len(entries))
 	byKey := make(map[string]AllowedBlob, len(entries))
-	byAsset := make(map[string]AllowedAsset, len(entries)*2)
+	byAsset := make(map[string]AllowedAsset, len(entries)*3)
 	keyChannelSeen := make(map[string]map[string]struct{}, len(entries))
 	for i, e := range entries {
 		if err := validateAndIndexEntry(i, e, allowLoopback, byURL, byKey, byAsset, keyChannelSeen); err != nil {
@@ -203,6 +207,9 @@ func BuildSnapshotWithBase(raw []byte, allowLoopback bool, publicBaseURL string)
 			}
 			if pe.Readme != "" {
 				pe.Readme = fmt.Sprintf("%s/assets/%s/%s/%s", base, pe.Name, pe.Version, assetReadmeFile)
+			}
+			if pe.ColorIcon != "" {
+				pe.ColorIcon = fmt.Sprintf("%s/assets/%s/%s/%s", base, pe.Name, pe.Version, assetColorIconFile)
 			}
 			publicEntries[i] = pe
 		}
@@ -298,20 +305,18 @@ func validateAndIndexEntry(
 		acc.Channels = append(acc.Channels, ch)
 	}
 	byKey[key] = acc
-	if e.Icon != "" {
-		assetKey := e.Name + "/" + e.Version + "/" + assetIconFile
-		if _, exists := byAsset[assetKey]; !exists {
-			byAsset[assetKey] = AllowedAsset{
-				Name: e.Name, Version: e.Version, File: assetIconFile,
-				Integrity: e.Integrity, Key: key, Channels: ordered,
-			}
+	for _, asset := range []struct{ url, file string }{
+		{e.Icon, assetIconFile},
+		{e.Readme, assetReadmeFile},
+		{e.ColorIcon, assetColorIconFile},
+	} {
+		if asset.url == "" {
+			continue
 		}
-	}
-	if e.Readme != "" {
-		assetKey := e.Name + "/" + e.Version + "/" + assetReadmeFile
+		assetKey := e.Name + "/" + e.Version + "/" + asset.file
 		if _, exists := byAsset[assetKey]; !exists {
 			byAsset[assetKey] = AllowedAsset{
-				Name: e.Name, Version: e.Version, File: assetReadmeFile,
+				Name: e.Name, Version: e.Version, File: asset.file,
 				Integrity: e.Integrity, Key: key, Channels: ordered,
 			}
 		}
@@ -446,19 +451,21 @@ func buildV2Docs(entries []Entry) (StaticDoc, map[string]StaticDoc, map[string]S
 			Versions: versions,
 		})
 		metaDocs[name] = makeStaticDoc(V2PkgMeta{
-			Name:          name,
-			Title:         latest.Title,
-			TitleZh:       latest.TitleZh,
-			Description:   latest.Description,
-			DescriptionZh: latest.DescriptionZh,
-			Icon:          latest.Icon,
-			Homepage:      latest.Homepage,
-			Repository:    latest.Repository,
-			Readme:        latest.Readme,
-			Authors:       latest.Authors,
-			License:       latest.License,
-			Keywords:      latest.Keywords,
-			Categories:    latest.Categories,
+			Name:               name,
+			Title:              latest.Title,
+			TitleZh:            latest.TitleZh,
+			Description:        latest.Description,
+			DescriptionZh:      latest.DescriptionZh,
+			Icon:               latest.Icon,
+			ColorIcon:          latest.ColorIcon,
+			ColorIconIntegrity: latest.ColorIconIntegrity,
+			Homepage:           latest.Homepage,
+			Repository:         latest.Repository,
+			Readme:             latest.Readme,
+			Authors:            latest.Authors,
+			License:            latest.License,
+			Keywords:           latest.Keywords,
+			Categories:         latest.Categories,
 		})
 	}
 	return makeStaticDoc(catalog), pkgDocs, metaDocs

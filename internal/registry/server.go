@@ -807,7 +807,7 @@ func (s *Server) lockAssetKey(key string) func() {
 	return mu.Unlock
 }
 
-// handleAsset serves verified display assets (icon.svg, README.md) under GET /assets/<name>/<version>/<file>.
+// handleAsset serves verified display assets (icon.svg, README.md, color-icon.svg) under GET /assets/<name>/<version>/<file>.
 // Assets are extracted exclusively from tarballs that pass SHA-512 verification against entry.integrity.
 func (s *Server) handleAsset(w http.ResponseWriter, r *http.Request) {
 	snap := s.freshSnapshot()
@@ -842,7 +842,7 @@ func (s *Server) handleAsset(w http.ResponseWriter, r *http.Request) {
 	}
 
 	switch asset.File {
-	case assetIconFile:
+	case assetIconFile, assetColorIconFile:
 		w.Header().Set("Content-Type", "image/svg+xml; charset=utf-8")
 		w.Header().Set("Content-Security-Policy", "sandbox; default-src 'none'; style-src 'unsafe-inline'")
 	case assetReadmeFile:
