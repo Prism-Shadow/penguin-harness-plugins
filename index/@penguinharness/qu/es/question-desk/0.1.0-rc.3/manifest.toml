@@ -1,0 +1,18 @@
+name = "@penguinharness/question-desk"
+version = "0.1.0-rc.3"
+description = "Ask questions about PenguinHarness, check references and keep a searchable record of answers."
+authors = [ "Prism-Shadow <https://github.com/Prism-Shadow>" ]
+license = "Apache-2.0"
+repository = "https://github.com/Prism-Shadow/penguin-harness-apps"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-apps/tree/v2026.12.16/plugins/question-desk"
+title = "Q&A Desk"
+title_zh = "问答助手"
+description_zh = "提问、追问、核对文档出处，搜索、置顶和导出 PenguinHarness 的问答记录。"
+keywords = [ "penguin-plugin", "workbench", "support" ]
+categories = [ "office-productivity" ]
+owners = [ "hiyouga" ]
+integrity = "sha512-Gss8UzL22pgaGmxYCRNYtr5/mQdaUGhCGFB2TVLFKL7lfQQuZLCfyb5ygwQ9ckiTE/qh/BJV04ugnFphbsOXGg=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-apps/releases/download/v2026.12.16/question-desk-0.1.0-rc.3.tgz"

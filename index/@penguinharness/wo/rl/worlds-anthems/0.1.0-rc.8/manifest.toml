@@ -1,0 +1,18 @@
+name = "@penguinharness/worlds-anthems"
+version = "0.1.0-rc.8"
+description = "Browse eight Worlds anthems on SoundCloud or listen to three offline instrumentals."
+authors = [ "Prism-Shadow <https://github.com/Prism-Shadow>" ]
+license = "Apache-2.0"
+repository = "https://github.com/Prism-Shadow/penguin-harness-apps"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-apps/tree/v2026.12.16/plugins/worlds-anthems"
+title = "LoL Worlds Anthems"
+title_zh = "英雄联盟全球总决赛主题曲"
+description_zh = "通过 SoundCloud 官方播放器收听八首英雄联盟全球总决赛主题曲及官方改编版本。"
+keywords = [ "penguin-plugin", "workbench", "music" ]
+categories = [ "entertainment" ]
+owners = [ "hiyouga" ]
+integrity = "sha512-IueBciGKDrk91aqaTFBiqJzyERlhzzCNenbhLU5UdfMuNphGe+37n9/Bo8wt6kQktV6cJiknpNJfKC4C4Hxv8g=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-apps/releases/download/v2026.12.16/worlds-anthems-0.1.0-rc.8.tgz"
