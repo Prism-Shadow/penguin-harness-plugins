@@ -1,0 +1,18 @@
+name = "@penguinharness/bazhu-undertow"
+version = "0.1.0-rc.3"
+description = "A first-person shooter at night: slip from a rain-soaked container dock into a warehouse and reach the extraction point. By 白龙娘 on 粑猪游戏厅, made with GPT-6.3 Astra. Runs offline. The original work has no stated license. See NOTICE.md."
+authors = ["Prism-Shadow <https://github.com/Prism-Shadow>", "白龙娘 <https://play.gros-michel.com/games/ce7ae077f8e05f7f/details/>"]
+license = "SEE LICENSE IN NOTICE.md"
+repository = "https://github.com/Prism-Shadow/penguin-harness-apps/tree/b3c30f24bed388ad569b037065dcd672e48c4c05/plugins/bazhu-undertow"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-apps/blob/b3c30f24bed388ad569b037065dcd672e48c4c05/plugins/bazhu-undertow/NOTICE.md"
+title = "Undertow · Dockyard FPS"
+title_zh = "暗潮 · 雨夜码头射击"
+description_zh = "夜间第一人称射击游戏，从暴雨中的集装箱码头潜入仓库，抵达撤离点。白龙娘发布于粑猪游戏厅，由 GPT-6.3 Astra 生成，离线运行。原作未声明许可，详见包内 NOTICE.md。"
+keywords = ["penguin-plugin", "workbench", "game", "bazhu", "arcade"]
+categories = ["entertainment"]
+owners = ["hiyouga"]
+integrity = "sha512-LTPXRYEdFCoTyHFKztmdoYIw1hqPnQk41Rv02FNQgdjJR3OoR/TO9zUzRmiZwgs1l/Bsx/YsDYSwwg500vA5tg=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-apps/releases/download/v2026.12.16/bazhu-undertow-0.1.0-rc.3.tgz"

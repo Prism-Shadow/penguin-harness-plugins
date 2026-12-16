@@ -1,0 +1,18 @@
+name = "@penguinharness/bazhu-pelican-svg"
+version = "0.1.0-rc.3"
+description = "A 2D SVG animation of a pelican riding a bicycle. Click or press Space to make it react. By 白龙娘 on 粑猪游戏厅, made with Gemini 4 Krypton. Runs offline. The original work has no stated license. See NOTICE.md."
+authors = ["Prism-Shadow <https://github.com/Prism-Shadow>", "白龙娘 <https://play.gros-michel.com/animations/dacce0be022b2b5f/details/>"]
+license = "SEE LICENSE IN NOTICE.md"
+repository = "https://github.com/Prism-Shadow/penguin-harness-apps/tree/b3c30f24bed388ad569b037065dcd672e48c4c05/plugins/bazhu-pelican-svg"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-apps/blob/b3c30f24bed388ad569b037065dcd672e48c4c05/plugins/bazhu-pelican-svg/NOTICE.md"
+title = "Pelican on a Bike · Cartoon"
+title_zh = "鹈鹕骑自行车 · 动画"
+description_zh = "鹈鹕骑自行车的 2D SVG 动画，点击画面或按空格互动。白龙娘发布于粑猪游戏厅，由 Gemini 4 Krypton 生成，离线运行。原作未声明许可，详见包内 NOTICE.md。"
+keywords = ["penguin-plugin", "workbench", "animation", "bazhu", "arcade"]
+categories = ["entertainment"]
+owners = ["hiyouga"]
+integrity = "sha512-OHISUHd1EKW2yzXiFDZ7w2H2v43oaouckFkF3i92iK8T8PdLcngrGbK01rmutyXzFpab9FZOpC1w+TQXodJHdw=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-apps/releases/download/v2026.12.16/bazhu-pelican-svg-0.1.0-rc.3.tgz"

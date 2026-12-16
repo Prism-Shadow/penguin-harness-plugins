@@ -1,0 +1,18 @@
+name = "@penguinharness/bazhu-musa"
+version = "0.1.0-rc.3"
+description = "A wordless short film seen by a banana, from the rainforest to tables around the world, with music and sound made in code. By 白龙娘 on 粑猪游戏厅, made with GPT-6.3 Astra. Runs offline. The original work has no stated license. See NOTICE.md."
+authors = ["Prism-Shadow <https://github.com/Prism-Shadow>", "白龙娘 <https://play.gros-michel.com/animations/70a9fd33779b38da/details/>"]
+license = "SEE LICENSE IN NOTICE.md"
+repository = "https://github.com/Prism-Shadow/penguin-harness-apps/tree/b3c30f24bed388ad569b037065dcd672e48c4c05/plugins/bazhu-musa"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-apps/blob/b3c30f24bed388ad569b037065dcd672e48c4c05/plugins/bazhu-musa/NOTICE.md"
+title = "Arc · Banana Epic Film"
+title_zh = "弧光 · 香蕉史诗短片"
+description_zh = "以一根香蕉的视角，讲述香蕉从热带雨林走上全球餐桌的无对白短片，配乐由代码实时生成。白龙娘发布于粑猪游戏厅，由 GPT-6.3 Astra 生成，离线运行。原作未声明许可，详见包内 NOTICE.md。"
+keywords = ["penguin-plugin", "workbench", "animation", "bazhu", "arcade"]
+categories = ["entertainment"]
+owners = ["hiyouga"]
+integrity = "sha512-uIjO6DmQYGGZLyhKVHDX9E6n6QZMF3+3u20unTqlcZUX0FZ1DbePTdEXV6lsitbBL2t6/jhG8T8OQFCcF3qtCg=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-apps/releases/download/v2026.12.16/bazhu-musa-0.1.0-rc.3.tgz"
