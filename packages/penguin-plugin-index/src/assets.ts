@@ -10,8 +10,11 @@
  * cache of the package's own bytes — rather than from wherever the package happens to live. An
  * entry whose package ships none of them simply carries no URL.
  *
- * The colour icon also carries `colorIconIntegrity`, the sha512 of the bytes served: a harness
- * draws a remote index asset only when its URL is pinned that way.
+ * Both icons carry their pin — `iconIntegrity` and `colorIconIntegrity`, the sha512 of the bytes
+ * served: a harness draws a remote index asset only when its URL is pinned that way. The mark
+ * also says whether it paints with `currentColor` alone (`iconTint`): such a mark is drawn tinted
+ * on the app's tile, and a harness listing an entry it has not fetched yet can only learn that
+ * from the row.
  *
  * Downloads are cached under `.assets/` (gitignored), one directory per name and version: a
  * rebuild of an unchanged tree re-serves the files it already has and fetches nothing.
@@ -65,12 +68,44 @@ const MARKER_CONTENT = `${Object.keys(WANTED).join("\n")}\n`;
 export interface EntryAssets {
   /** URL of the served `icon.svg`, when the package carries one. */
   icon?: string;
+  /** `sha512-<base64>` of exactly the bytes served at `icon`; present with it, never alone. */
+  iconIntegrity?: string;
+  /** `true` when the served `icon.svg` paints with `currentColor` alone; absent otherwise. */
+  iconTint?: true;
   /** URL of the served `README.md`, when the package carries one. */
   readme?: string;
   /** URL of the served `color-icon.svg`, when the package carries one within its cap. */
   colorIcon?: string;
   /** `sha512-<base64>` of exactly the bytes served at `colorIcon`; present with it, never alone. */
   colorIconIntegrity?: string;
+}
+
+/** The properties that paint, as the harness reads them (its core `plugin/icon-svg.ts`). */
+const PAINTS = "fill|stroke|color|stop-color|flood-color|lighting-color";
+const PAINT_ATTRIBUTE = new RegExp(
+  `(?:^|[\\s"'/])(?:${PAINTS})\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s"'>/]+))`,
+  "gi",
+);
+const PAINT_DECLARATION = new RegExp(`(?:^|[\\s;{"'])(?:${PAINTS})\\s*:\\s*([^;}"'<>]+)`, "gi");
+
+/**
+ * Whether an SVG is a mark the host tints: it names at least one paint, and every paint it names
+ * is `currentColor` or `none` — the harness's own rule, so the row says what the harness would
+ * decide once it had the file.
+ */
+export function isTintableSvg(text: string): boolean {
+  const values: string[] = [];
+  for (const m of text.matchAll(PAINT_ATTRIBUTE)) values.push(m[1] ?? m[2] ?? m[3] ?? "");
+  for (const m of text.matchAll(PAINT_DECLARATION)) values.push(m[1] ?? "");
+  const normal = values.map((v) =>
+    v
+      .replace(/!important/i, "")
+      .trim()
+      .toLowerCase(),
+  );
+  return (
+    normal.includes("currentcolor") && normal.every((v) => v === "currentcolor" || v === "none")
+  );
 }
 
 /** sha512 as npm's integrity spells it, of the bytes the channel serves. */
@@ -162,8 +197,15 @@ export async function collectAssets(
   }
   const have = (file: WantedFile) => fs.existsSync(path.join(dir, file));
   const base = `${PAGES_BASE_URL}/assets/${manifest.name}/${manifest.version}`;
+  const mark = have("icon.svg") ? await fsp.readFile(path.join(dir, "icon.svg")) : null;
   return {
-    ...(have("icon.svg") ? { icon: `${base}/icon.svg` } : {}),
+    ...(mark !== null
+      ? {
+          icon: `${base}/icon.svg`,
+          iconIntegrity: integrityOf(mark),
+          ...(isTintableSvg(mark.toString("utf8")) ? { iconTint: true as const } : {}),
+        }
+      : {}),
     ...(have("README.md") ? { readme: `${base}/README.md` } : {}),
     ...(have("color-icon.svg")
       ? {
