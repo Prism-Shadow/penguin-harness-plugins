@@ -1,0 +1,18 @@
+name = "@penguinharness/language-groovy"
+version = "0.0.5"
+description = "Groovy syntax highlighting for PenguinHarness."
+authors = ["Myriad-Dreamin <@Myriad-Dreamin>"]
+license = "MIT"
+repository = "https://github.com/Prism-Shadow/penguin-harness-languages"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-languages/tree/main/plugins/language-groovy"
+title = "Groovy Language Support"
+title_zh = "Groovy 语言支持"
+description_zh = "为 PenguinHarness 提供 Groovy 语法高亮：一个 TextMate 语法，装上后对话里的 Groovy 代码块即着色。"
+keywords = ["syntax-highlighting", "groovy"]
+categories = ["software-development"]
+owners = ["Myriad-Dreamin"]
+integrity = "sha512-KKnxuf4BzNuu83d4bBTTZcrTJP1V9hnm7VhMuGoBJRWsgG222gligmf7w7nXIahDtKbHf4TcjftdQ6JH5VZdiA=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-languages/releases/download/v0.0.5/penguinharness-language-groovy-0.0.5.tgz"

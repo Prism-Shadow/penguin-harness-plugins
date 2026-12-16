@@ -1,0 +1,18 @@
+name = "@penguinharness/language-objective-c"
+version = "0.0.5"
+description = "Objective-C syntax highlighting for PenguinHarness."
+authors = ["Myriad-Dreamin <@Myriad-Dreamin>"]
+license = "MIT"
+repository = "https://github.com/Prism-Shadow/penguin-harness-languages"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-languages/tree/main/plugins/language-objective-c"
+title = "Objective-C Language Support"
+title_zh = "Objective-C 语言支持"
+description_zh = "为 PenguinHarness 提供 Objective-C 语法高亮：一个 TextMate 语法，装上后对话里的 Objective-C 代码块即着色。"
+keywords = ["syntax-highlighting", "objective-c"]
+categories = ["software-development"]
+owners = ["Myriad-Dreamin"]
+integrity = "sha512-EBSt1zUjhyyhrPcnYXTNLwHdpR9Q0PfsYyMVpeVseD5YFM8m2MKfRS6OLBU5bvGhxL0/5kXasz02q0I+lqeEBQ=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-languages/releases/download/v0.0.5/penguinharness-language-objective-c-0.0.5.tgz"

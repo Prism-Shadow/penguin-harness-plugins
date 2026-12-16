@@ -1,0 +1,18 @@
+name = "@penguinharness/language-fsharp"
+version = "0.0.5"
+description = "F# syntax highlighting for PenguinHarness."
+authors = ["Myriad-Dreamin <@Myriad-Dreamin>"]
+license = "MIT"
+repository = "https://github.com/Prism-Shadow/penguin-harness-languages"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-languages/tree/main/plugins/language-fsharp"
+title = "F# Language Support"
+title_zh = "F# 语言支持"
+description_zh = "为 PenguinHarness 提供 F# 语法高亮：一个 TextMate 语法，装上后对话里的 F# 代码块即着色。"
+keywords = ["syntax-highlighting", "fsharp"]
+categories = ["software-development"]
+owners = ["Myriad-Dreamin"]
+integrity = "sha512-xFeRfaWXaqD9t3f2LAzPi7iSEQITPUkPdJlRyFit6yvE3h1SBId4eJTEpkdypkdy95VB0agW2IVFEVkXq4C0MQ=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-languages/releases/download/v0.0.5/penguinharness-language-fsharp-0.0.5.tgz"

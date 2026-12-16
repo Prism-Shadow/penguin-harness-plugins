@@ -1,0 +1,18 @@
+name = "@penguinharness/language-clojure"
+version = "0.0.5"
+description = "Clojure syntax highlighting for PenguinHarness."
+authors = ["Myriad-Dreamin <@Myriad-Dreamin>"]
+license = "MIT"
+repository = "https://github.com/Prism-Shadow/penguin-harness-languages"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-languages/tree/main/plugins/language-clojure"
+title = "Clojure Language Support"
+title_zh = "Clojure 语言支持"
+description_zh = "为 PenguinHarness 提供 Clojure 语法高亮：一个 TextMate 语法，装上后对话里的 Clojure 代码块即着色。"
+keywords = ["syntax-highlighting", "clojure"]
+categories = ["software-development"]
+owners = ["Myriad-Dreamin"]
+integrity = "sha512-bLjQByxyTDf4ZabshCnBP6VgC69EmsCbhNL/0UB/eX7/5naxbgCAGxvodeDbPHczQtrWZrXIx5r7kr5YxNC/fQ=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-languages/releases/download/v0.0.5/penguinharness-language-clojure-0.0.5.tgz"

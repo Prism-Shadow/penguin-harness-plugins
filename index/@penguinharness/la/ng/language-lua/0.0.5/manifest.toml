@@ -1,0 +1,18 @@
+name = "@penguinharness/language-lua"
+version = "0.0.5"
+description = "Lua syntax highlighting for PenguinHarness."
+authors = ["Myriad-Dreamin <@Myriad-Dreamin>"]
+license = "MIT"
+repository = "https://github.com/Prism-Shadow/penguin-harness-languages"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-languages/tree/main/plugins/language-lua"
+title = "Lua Language Support"
+title_zh = "Lua 语言支持"
+description_zh = "为 PenguinHarness 提供 Lua 语法高亮：一个 TextMate 语法，装上后对话里的 Lua 代码块即着色。"
+keywords = ["syntax-highlighting", "lua"]
+categories = ["software-development"]
+owners = ["Myriad-Dreamin"]
+integrity = "sha512-qDZWDBNFLjuexRn+ZVJGI+xF6ZIbJQaeIaITiTNJ2ciNeGoz7+EEwQMAg85NgrN1wAxjJdYgNsqHriNpBA8UaQ=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-languages/releases/download/v0.0.5/penguinharness-language-lua-0.0.5.tgz"

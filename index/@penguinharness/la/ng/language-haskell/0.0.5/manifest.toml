@@ -1,0 +1,18 @@
+name = "@penguinharness/language-haskell"
+version = "0.0.5"
+description = "Haskell syntax highlighting for PenguinHarness."
+authors = ["Myriad-Dreamin <@Myriad-Dreamin>"]
+license = "MIT"
+repository = "https://github.com/Prism-Shadow/penguin-harness-languages"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-languages/tree/main/plugins/language-haskell"
+title = "Haskell Language Support"
+title_zh = "Haskell 语言支持"
+description_zh = "为 PenguinHarness 提供 Haskell 语法高亮：一个 TextMate 语法，装上后对话里的 Haskell 代码块即着色。"
+keywords = ["syntax-highlighting", "haskell"]
+categories = ["software-development"]
+owners = ["Myriad-Dreamin"]
+integrity = "sha512-4EKfTcpRD59q3CSFnF4mwPISqfvByrHdPvyA2WxZQKBJbN8JqrUCw/B5aqe2pFTXPpgNSmB6E7W2vIk44vXL4g=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-languages/releases/download/v0.0.5/penguinharness-language-haskell-0.0.5.tgz"

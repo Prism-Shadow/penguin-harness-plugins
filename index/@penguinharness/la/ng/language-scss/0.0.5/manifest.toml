@@ -1,0 +1,18 @@
+name = "@penguinharness/language-scss"
+version = "0.0.5"
+description = "SCSS syntax highlighting for PenguinHarness."
+authors = ["Myriad-Dreamin <@Myriad-Dreamin>"]
+license = "MIT"
+repository = "https://github.com/Prism-Shadow/penguin-harness-languages"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-languages/tree/main/plugins/language-scss"
+title = "SCSS Language Support"
+title_zh = "SCSS 语言支持"
+description_zh = "为 PenguinHarness 提供 SCSS 语法高亮：一个 TextMate 语法，装上后对话里的 SCSS 代码块即着色。"
+keywords = ["syntax-highlighting", "scss"]
+categories = ["software-development"]
+owners = ["Myriad-Dreamin"]
+integrity = "sha512-EC/8ZUTyJ6jR4T620fN7CJQvQ8Z08rVvLV33cybBRyRAIBbAwKdUZvSS57KTqNTpAXy2M2BxTXFKm749ZfrAXQ=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-languages/releases/download/v0.0.5/penguinharness-language-scss-0.0.5.tgz"

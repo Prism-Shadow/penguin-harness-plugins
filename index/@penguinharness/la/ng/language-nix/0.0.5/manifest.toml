@@ -1,0 +1,18 @@
+name = "@penguinharness/language-nix"
+version = "0.0.5"
+description = "Nix syntax highlighting for PenguinHarness."
+authors = ["Myriad-Dreamin <@Myriad-Dreamin>"]
+license = "MIT"
+repository = "https://github.com/Prism-Shadow/penguin-harness-languages"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-languages/tree/main/plugins/language-nix"
+title = "Nix Language Support"
+title_zh = "Nix 语言支持"
+description_zh = "为 PenguinHarness 提供 Nix 语法高亮：一个 TextMate 语法，装上后对话里的 Nix 代码块即着色。"
+keywords = ["syntax-highlighting", "nix"]
+categories = ["software-development"]
+owners = ["Myriad-Dreamin"]
+integrity = "sha512-eEv6gbRfKGs9rZ47qx/6DSmk6qtMm4qRQnzVXtQbUu0EgvLo9gy/q4xVUjfHyjPjcgzQtX7e88ctFG6vTwP6sA=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-languages/releases/download/v0.0.5/penguinharness-language-nix-0.0.5.tgz"

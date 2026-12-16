@@ -1,0 +1,18 @@
+name = "@penguinharness/language-coffee"
+version = "0.0.5"
+description = "CoffeeScript syntax highlighting for PenguinHarness."
+authors = ["Myriad-Dreamin <@Myriad-Dreamin>"]
+license = "MIT"
+repository = "https://github.com/Prism-Shadow/penguin-harness-languages"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-languages/tree/main/plugins/language-coffee"
+title = "CoffeeScript Language Support"
+title_zh = "CoffeeScript 语言支持"
+description_zh = "为 PenguinHarness 提供 CoffeeScript 语法高亮：一个 TextMate 语法，装上后对话里的 CoffeeScript 代码块即着色。"
+keywords = ["syntax-highlighting", "coffee"]
+categories = ["software-development"]
+owners = ["Myriad-Dreamin"]
+integrity = "sha512-d7ka4ATOjc/ocoXSM2KzXebfnIn+KaBJbtJ/6o2GcMtGM3crur7XXpqhrBRoixj7I496Xq5GE2YpkId4kXVsTA=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-languages/releases/download/v0.0.5/penguinharness-language-coffee-0.0.5.tgz"
