@@ -25,8 +25,19 @@ The maintainers approved the specific GitHub Release archive of
 declaration, `SEE LICENSE IN THIRD-PARTY-NOTICES.txt`. The original Transport Ship
 game has no stated license. Apache-2.0 covers the PenguinHarness workbench and audio
 adapter, and MIT covers Three.js. The entry links to the notices and pins the
-reviewed source, release channel and SHA-512. All other packages and versions
-follow the ordinary license rules above. [Package notices](https://github.com/Prism-Shadow/penguin-harness-apps/blob/3d0ada9e67abf495ea3c47ea2835c0644d671444/plugins/harbor-pulse/THIRD-PARTY-NOTICES.txt)
+reviewed source, release channel and SHA-512. [Package notices](https://github.com/Prism-Shadow/penguin-harness-apps/blob/3d0ada9e67abf495ea3c47ea2835c0644d671444/plugins/harbor-pulse/THIRD-PARTY-NOTICES.txt)
+
+## Bazhu Arcade
+
+The [Bazhu Arcade collection](https://github.com/Prism-Shadow/penguin-harness-apps/tree/b3c30f24bed388ad569b037065dcd672e48c4c05/bazhu)
+credits 白龙娘 for the original works and prompts. The source site states no license
+for them. Apache-2.0 applies only to the PenguinHarness wrapper. Each entry uses the
+package declaration `SEE LICENSE IN NOTICE.md` and links to its own notice.
+
+The [reviewed releases](../plugin-index/src/reviewed-releases.ts) pin each package's
+name, version, source commit, notice, GitHub release URL and SHA-512. No other name,
+version or archive inherits the review. All other entries follow the ordinary
+license rules above.
 
 ## What must agree
 

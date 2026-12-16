@@ -1,0 +1,18 @@
+name = "@penguinharness/bazhu-banana-yard"
+version = "0.1.0-rc.3"
+description = "Guard four banana plants in a courtyard until dawn as a little white dragon, with level-ups and a rat king at the end. By 白龙娘 on 粑猪游戏厅, made with GPT-6.3 Astra. Runs offline. The original work has no stated license. See NOTICE.md."
+authors = ["Prism-Shadow <https://github.com/Prism-Shadow>", "白龙娘 <https://play.gros-michel.com/games/7c9748ca8cf88abd/details/>"]
+license = "SEE LICENSE IN NOTICE.md"
+repository = "https://github.com/Prism-Shadow/penguin-harness-apps/tree/b3c30f24bed388ad569b037065dcd672e48c4c05/plugins/bazhu-banana-yard"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-apps/blob/b3c30f24bed388ad569b037065dcd672e48c4c05/plugins/bazhu-banana-yard/NOTICE.md"
+title = "Banana Yard · Rat Defense"
+title_zh = "蕉园保卫战 · 龙战鼠群"
+description_zh = "扮演小白龙守住小院里的四株香蕉直到天亮，升级变强，最后迎战鼠王。白龙娘发布于粑猪游戏厅，由 GPT-6.3 Astra 生成，离线运行。原作未声明许可，详见包内 NOTICE.md。"
+keywords = ["penguin-plugin", "workbench", "game", "bazhu", "arcade"]
+categories = ["entertainment"]
+owners = ["hiyouga"]
+integrity = "sha512-HGlZIm6Xg5qAZUdtNW9GTsEbGpmPomQEGob67tm6VVAXEJf3mL0X9RxDWScGrWywsS0X6inizs/n3MrSFaWFRA=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-apps/releases/download/v2026.12.16/bazhu-banana-yard-0.1.0-rc.3.tgz"

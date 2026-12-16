@@ -1,0 +1,18 @@
+name = "@penguinharness/bazhu-tide-rider"
+version = "0.1.0-rc.3"
+description = "A white pelican pedals a vintage bicycle along the coast in 3D. Orbit the camera, change the speed and switch the light. By 白龙娘 on 粑猪游戏厅, made with GPT-6.3 Astra. Runs offline. The original work has no stated license. See NOTICE.md."
+authors = ["Prism-Shadow <https://github.com/Prism-Shadow>", "白龙娘 <https://play.gros-michel.com/animations/8111d6ddb4ea2cb0/details/>"]
+license = "SEE LICENSE IN NOTICE.md"
+repository = "https://github.com/Prism-Shadow/penguin-harness-apps/tree/b3c30f24bed388ad569b037065dcd672e48c4c05/plugins/bazhu-tide-rider"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-apps/blob/b3c30f24bed388ad569b037065dcd672e48c4c05/plugins/bazhu-tide-rider/NOTICE.md"
+title = "Tide Rider · 3D Pelican"
+title_zh = "逐潮 · 3D 鹈鹕动画"
+description_zh = "白鹈鹕骑着复古自行车沿海岸前行的 3D 场景，可环绕视角、调整车速、切换光照。白龙娘发布于粑猪游戏厅，由 GPT-6.3 Astra 生成，离线运行。原作未声明许可，详见包内 NOTICE.md。"
+keywords = ["penguin-plugin", "workbench", "animation", "bazhu", "arcade"]
+categories = ["entertainment"]
+owners = ["hiyouga"]
+integrity = "sha512-iagG5A1MU3yuFl4uVZBLTVe6jsv5UzaGODLzQqW98IDQv0l3Xnk4irB4VBwzrCi/Z8mHzNNCf1iUANj4uln0cw=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-apps/releases/download/v2026.12.16/bazhu-tide-rider-0.1.0-rc.3.tgz"

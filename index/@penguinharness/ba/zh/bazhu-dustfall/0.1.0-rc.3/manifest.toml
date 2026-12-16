@@ -1,0 +1,18 @@
+name = "@penguinharness/bazhu-dustfall"
+version = "0.1.0-rc.3"
+description = "A first-person shooter in a burning desert port: link the beacons and get out within five minutes. By 白龙娘 on 粑猪游戏厅, made with GPT-6.3 Astra. Runs offline. The original work has no stated license. See NOTICE.md."
+authors = ["Prism-Shadow <https://github.com/Prism-Shadow>", "白龙娘 <https://play.gros-michel.com/games/481edf10d2ca66a6/details/>"]
+license = "SEE LICENSE IN NOTICE.md"
+repository = "https://github.com/Prism-Shadow/penguin-harness-apps/tree/b3c30f24bed388ad569b037065dcd672e48c4c05/plugins/bazhu-dustfall"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-apps/blob/b3c30f24bed388ad569b037065dcd672e48c4c05/plugins/bazhu-dustfall/NOTICE.md"
+title = "Dustfall · Desert FPS"
+title_zh = "赤砂风暴 · 沙漠射击"
+description_zh = "在燃烧的沙漠港口里作战的第一人称射击游戏，五分钟内接通信标并撤离。白龙娘发布于粑猪游戏厅，由 GPT-6.3 Astra 生成，离线运行。原作未声明许可，详见包内 NOTICE.md。"
+keywords = ["penguin-plugin", "workbench", "game", "bazhu", "arcade"]
+categories = ["entertainment"]
+owners = ["hiyouga"]
+integrity = "sha512-W9rEbOPXkTApJuXcemewWwiZ94InXaYuE97GdQJVF0jbadr534EMolbmRoJuVFeHL1supPH6eaLj6VcbNvNdyw=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-apps/releases/download/v2026.12.16/bazhu-dustfall-0.1.0-rc.3.tgz"
