@@ -1,0 +1,18 @@
+name = "@penguinharness/christmas-tree"
+version = "1.0.2"
+description = "An interactive 3D stardust Christmas tree workbench with a 14-second cinematic intro, snowfall, fireworks, unlimited color tuning, photo ornaments, built-in music, and webcam hand-gesture controls."
+authors = [ "zhaozhao1220yy <https://github.com/zhaozhao1220yy>" ]
+license = "Apache-2.0"
+repository = "https://github.com/Prism-Shadow/penguin-harness-apps"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-apps/tree/v2026.12.16/plugins/christmas-tree"
+title = "Stardust Christmas Tree"
+title_zh = "电子圣诞树"
+description_zh = "星尘拼成的七层枝冠圣诞树：自带 14 秒一镜到底开场运镜、深黑夜空、落雪、烟花、无极调色、挂照片、背景音乐与摄像头手势指挥。"
+keywords = [ "penguin-plugin", "penguinharness", "workbench", "christmas-tree", "entertainment" ]
+categories = [ "entertainment" ]
+owners = [ "zhaozhao1220yy", "hiyouga" ]
+integrity = "sha512-Cwi3HqegiqcZybGXDWNnIOmwvbBBeCJLpubZ34/OSR/NaWGbK6zOfJ1rU0NqjD4bb+VfL6ak/NkYRIwlViRQ4Q=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-apps/releases/download/v2026.12.16/christmas-tree-1.0.2.tgz"

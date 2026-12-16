@@ -1,0 +1,18 @@
+name = "@penguinharness/screen-studio"
+version = "1.0.2"
+description = "Screen recording and demo video studio with spring-physics auto-zoom, native macOS cursor tracking, timeline editing, webcam picture-in-picture, and MP4/WebM export."
+authors = [ "zhaozhao1220yy <https://github.com/zhaozhao1220yy>" ]
+license = "Apache-2.0"
+repository = "https://github.com/Prism-Shadow/penguin-harness-apps"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-apps/tree/v2026.12.16/plugins/screen-studio"
+title = "Screen Studio · Recorder"
+title_zh = "Screen Studio 录屏工坊"
+description_zh = "支持弹簧物理自动缩放、macOS 原生全局鼠标与点击追踪、多轨时间轴剪辑、摄像头画中画与背景边框美化的录屏演示视频工坊，可导出 MP4 与 WebM 视频。"
+keywords = [ "penguin-plugin", "penguinharness", "workbench", "screen-recording", "video-editor" ]
+categories = [ "utilities" ]
+owners = [ "zhaozhao1220yy", "hiyouga" ]
+integrity = "sha512-rDpj4H0j5FxBj/zy/PS0S1azW3K7Su0GtDrA++8+CIC5TwlXfI2qCal/lhC39J0t0UX/A/lmjPal2pkgUja+Gw=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-apps/releases/download/v2026.12.16/screen-studio-1.0.2.tgz"

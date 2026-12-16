@@ -1,0 +1,18 @@
+name = "@penguinharness/privacy-guard"
+version = "1.0.2"
+description = "Inspect macOS applications for telemetry SDKs, session history sync, and codebase exfiltration with static bundle unpacking, live socket traffic monitoring, and one-click host blocking."
+authors = [ "zhaozhao1220yy <https://github.com/zhaozhao1220yy>" ]
+license = "Apache-2.0"
+repository = "https://github.com/Prism-Shadow/penguin-harness-apps"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-apps/tree/v2026.12.16/plugins/privacy-guard"
+title = "Telemetry Inspector"
+title_zh = "遥测与外传检测"
+description_zh = "本地拆解 macOS 应用包并监测实时网络流量，排查统计遥测 SDK、会话历史同步与本地代码库外传风险，提供一键屏蔽规则与 AI 顾问解读。"
+keywords = [ "penguin-plugin", "penguinharness", "workbench", "privacy", "telemetry" ]
+categories = [ "utilities" ]
+owners = [ "zhaozhao1220yy", "hiyouga" ]
+integrity = "sha512-sHaJ8vZ6TCnrXo3oMxXjSeT+tMhKTsunnlPzy52UjGqiBfjk2x1wXBkG1T3VsKs+TL3l7RqSCChnVkxBY4pWUQ=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-apps/releases/download/v2026.12.16/privacy-guard-1.0.2.tgz"
