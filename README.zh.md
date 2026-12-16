@@ -103,6 +103,7 @@ Harness 会话中直接使用内置提交 Skill（[docs/submitting-with-a-skill.
 - 忽略未知的可选字段（新增可选字段始终保持向后兼容）。
 - 解压前必须对下载的 Tarball 字节校验 `integrity`（SHA-512），不一致则拒绝安装。
 - 包根目录带有全彩图标（`color-icon.svg`，至多 256 KiB）的条目会携带 `colorIcon`（该文件的服务地址）与 `colorIconIntegrity`（恰为这些字节的 `sha512-<base64>`）；绘制前须按后者校验字节。不带全彩图标的包两个字段都不出现。
+- 包根目录带有标志图标（`icon.svg`）的条目会携带 `icon`（该文件的服务地址）与 `iconIntegrity`（恰为这些字节的 `sha512-<base64>`）；绘制前须按后者校验字节。`iconTint: true` 表示该图标只用 `currentColor` 着色（它写出的每个颜色都是 `currentColor` 或 `none`），客户端应按文字颜色给它着色，而不是当作成品图片绘制；否则不出现该字段。
 
 ## 自托管镜像服务
 

@@ -10,8 +10,9 @@
  * reads one reads the other.
  *
  * Besides the metadata, each entry carries the URLs this site serves its `icon.svg`, its
- * `README.md` and its `color-icon.svg` at (the last with `colorIconIntegrity`, the sha512 of
- * the served bytes) — the package's own files, downloaded from the tarball the entry's
+ * `README.md` and its `color-icon.svg` at (both icons with their pin, `iconIntegrity` and
+ * `colorIconIntegrity`, the sha512 of the served bytes, and the mark with `iconTint` when it
+ * paints with `currentColor` alone) — the package's own files, downloaded from the tarball the entry's
  * `integrity` pins and kept in the published tree (see assets.ts), so a deployment's server
  * draws an uninstalled entry's card and readme from this cache rather than from wherever the
  * package happens to live.

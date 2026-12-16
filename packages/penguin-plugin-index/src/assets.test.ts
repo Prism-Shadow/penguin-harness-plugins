@@ -10,6 +10,9 @@
  *   `package/color-icon.svg`); a package that ships none yields none.
  * - The colour icon is served with the sha512 of its served bytes, and only up to 256 KiB:
  *   a larger one is not served at all.
+ * - The mark (`icon.svg`) is served with the sha512 of its served bytes too, and says it is a
+ *   mark the host tints (`iconTint`) when every paint it names is `currentColor` or `none`; a
+ *   drawing in colours of its own, or one that names no paint, says nothing.
  * - The cache is addressed by name and version: a second call for an entry whose files are
  *   already cached fetches nothing, while an entry cached before the colour icon was
  *   extracted fetches its tarball once more and gains it.
@@ -90,6 +93,7 @@ describe("collectAssets", () => {
     const assets = await collectAssets(manifest, cache, { fetchImpl: fetch });
     expect(assets).toEqual({
       icon: `${PAGES_BASE_URL}/assets/@acme/widgets/1.2.3/icon.svg`,
+      iconIntegrity: sha512(Buffer.from("<svg></svg>")),
       readme: `${PAGES_BASE_URL}/assets/@acme/widgets/1.2.3/README.md`,
     });
     expect(calls).toHaveLength(1);
@@ -150,6 +154,53 @@ describe("collectAssets", () => {
     expect(calls).toHaveLength(1);
   });
 
+  describe("the mark", () => {
+    const MARK = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor"><path d="M4 4h16"/></svg>`;
+    const DRAWING = `<svg xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#2b3a55"/><path d="M8 8h4" stroke="currentColor"/></svg>`;
+
+    it("publishes icon.svg with the sha512 of the bytes it serves, and says a currentColor mark is tinted", async () => {
+      const bytes = await tarballOf({ "icon.svg": MARK });
+      const manifest = { ...MANIFEST, integrity: sha512(bytes) };
+      const assets = await collectAssets(manifest, cache, { fetchImpl: serving(bytes).fetch });
+      expect(assets).toEqual({
+        icon: `${PAGES_BASE_URL}/assets/@acme/widgets/1.2.3/icon.svg`,
+        iconIntegrity: sha512(Buffer.from(MARK)),
+        iconTint: true,
+      });
+      const served = fs.readFileSync(path.join(cache, "@acme/widgets/1.2.3/icon.svg"));
+      expect(sha512(served)).toBe(assets.iconIntegrity);
+    });
+
+    it("says nothing of tint for an icon in colours of its own, or one that names no paint", async () => {
+      for (const [version, svg] of [
+        ["1.2.3", DRAWING],
+        ["1.2.4", "<svg></svg>"],
+      ] as const) {
+        const bytes = await tarballOf({ "icon.svg": svg });
+        const assets = await collectAssets(
+          { ...MANIFEST, version, integrity: sha512(bytes) },
+          cache,
+          {
+            fetchImpl: serving(bytes).fetch,
+          },
+        );
+        expect(assets.iconIntegrity).toBe(sha512(Buffer.from(svg)));
+        expect(assets).not.toHaveProperty("iconTint");
+      }
+    });
+
+    it("pins and tints an icon cached by an earlier build without fetching it again", async () => {
+      const bytes = await tarballOf({ "icon.svg": MARK });
+      const manifest = { ...MANIFEST, integrity: sha512(bytes) };
+      const { fetch, calls } = serving(bytes);
+      await collectAssets(manifest, cache, { fetchImpl: fetch });
+      const again = await collectAssets(manifest, cache, { fetchImpl: fetch });
+      expect(calls).toHaveLength(1);
+      expect(again.iconIntegrity).toBe(sha512(Buffer.from(MARK)));
+      expect(again.iconTint).toBe(true);
+    });
+  });
+
   describe("the colour icon", () => {
     it("publishes the package's color-icon.svg with the sha512 of the bytes it serves", async () => {
       const bytes = await tarballOf({
@@ -161,6 +212,7 @@ describe("collectAssets", () => {
       const assets = await collectAssets(manifest, cache, { fetchImpl: serving(bytes).fetch });
       expect(assets).toEqual({
         icon: `${PAGES_BASE_URL}/assets/@acme/widgets/1.2.3/icon.svg`,
+        iconIntegrity: sha512(Buffer.from("<svg></svg>")),
         colorIcon: `${PAGES_BASE_URL}/assets/@acme/widgets/1.2.3/color-icon.svg`,
         colorIconIntegrity: sha512(Buffer.from(COLOR_ICON)),
       });
@@ -194,7 +246,10 @@ describe("collectAssets", () => {
         cache,
         { fetchImpl: serving(over).fetch },
       );
-      expect(overAssets).toEqual({ icon: `${PAGES_BASE_URL}/assets/@acme/widgets/1.2.4/icon.svg` });
+      expect(overAssets).toEqual({
+        icon: `${PAGES_BASE_URL}/assets/@acme/widgets/1.2.4/icon.svg`,
+        iconIntegrity: sha512(Buffer.from("<svg></svg>")),
+      });
       expect(fs.existsSync(path.join(cache, "@acme/widgets/1.2.4/color-icon.svg"))).toBe(false);
     });
 

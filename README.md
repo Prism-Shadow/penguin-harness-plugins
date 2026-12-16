@@ -127,6 +127,11 @@ Client guidelines:
   most 256 KiB) carries `colorIcon`, the URL it is served at, and `colorIconIntegrity`, the
   `sha512-<base64>` of exactly those bytes; verify the bytes against it before drawing them. A
   package without one carries neither field.
+- An entry whose package ships a mark (`icon.svg` at the package root) carries `icon`, the URL
+  it is served at, and `iconIntegrity`, the `sha512-<base64>` of exactly those bytes; verify the
+  bytes against it before drawing them. `iconTint: true` says the mark paints with
+  `currentColor` alone (every paint it names is `currentColor` or `none`), so a client tints it
+  rather than drawing it as a finished picture; the field is absent otherwise.
 
 ## Self-Hosting a Registry Mirror
 

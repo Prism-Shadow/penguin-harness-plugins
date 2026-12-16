@@ -21,8 +21,8 @@ Lightweight Go binary implementing the PRFC-0006 Index Server (`/index/v1/index.
   a listed entry's package-root `icon.svg` (up to 512 KiB), `README.md` (up to 2 MiB), and
   `color-icon.svg` (the full-colour icon, up to 256 KiB), extracted only from a tarball whose
   SHA-512 matches its `integrity`. With `publicBaseUrl` set, the served index points `icon`,
-  `readme`, and `colorIcon` at these routes; `colorIconIntegrity` passes through unchanged, as
-  it pins the same bytes.
+  `readme`, and `colorIcon` at these routes; `iconIntegrity`, `iconTint` and
+  `colorIconIntegrity` pass through unchanged, as they describe the same bytes.
 - **Cold SHA-512 binding & unlimited streaming:** Cold streams impose no object-size cap
   (streaming 30 GB+ binaries in O(1) RAM with rolling stall deadlines and direct upstream
   request cancellation). The router hashes every streamed cold response incrementally and

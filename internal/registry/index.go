@@ -46,6 +46,8 @@ type Entry struct {
 	Homepage           string    `json:"homepage,omitempty"`
 	Readme             string    `json:"readme,omitempty"`
 	Icon               string    `json:"icon,omitempty"`
+	IconIntegrity      string    `json:"iconIntegrity,omitempty"`
+	IconTint           bool      `json:"iconTint,omitempty"`
 	ColorIcon          string    `json:"colorIcon,omitempty"`
 	ColorIconIntegrity string    `json:"colorIconIntegrity,omitempty"`
 	Keywords           []string  `json:"keywords,omitempty"`
@@ -92,6 +94,8 @@ type V2PkgMeta struct {
 	Description        string   `json:"description"`
 	DescriptionZh      string   `json:"descriptionZh,omitempty"`
 	Icon               string   `json:"icon,omitempty"`
+	IconIntegrity      string   `json:"iconIntegrity,omitempty"`
+	IconTint           bool     `json:"iconTint,omitempty"`
 	ColorIcon          string   `json:"colorIcon,omitempty"`
 	ColorIconIntegrity string   `json:"colorIconIntegrity,omitempty"`
 	Homepage           string   `json:"homepage,omitempty"`
@@ -171,7 +175,7 @@ func BuildSnapshot(raw []byte, allowLoopback bool) (*Snapshot, error) {
 
 // BuildSnapshotWithBase parses and validates index.json, optionally rewriting ONLY display asset URLs
 // (icon, readme and colorIcon) to <publicBaseURL>/assets/<name>/<version>/{icon.svg,README.md,color-icon.svg}.
-// Name, version, integrity, colorIconIntegrity, and channels are never modified.
+// Name, version, integrity, iconIntegrity, iconTint, colorIconIntegrity, and channels are never modified.
 func BuildSnapshotWithBase(raw []byte, allowLoopback bool, publicBaseURL string) (*Snapshot, error) {
 	trimmed := bytes.TrimSpace(raw)
 	if len(trimmed) == 0 || trimmed[0] != '[' {
@@ -457,6 +461,8 @@ func buildV2Docs(entries []Entry) (StaticDoc, map[string]StaticDoc, map[string]S
 			Description:        latest.Description,
 			DescriptionZh:      latest.DescriptionZh,
 			Icon:               latest.Icon,
+			IconIntegrity:      latest.IconIntegrity,
+			IconTint:           latest.IconTint,
 			ColorIcon:          latest.ColorIcon,
 			ColorIconIntegrity: latest.ColorIconIntegrity,
 			Homepage:           latest.Homepage,
