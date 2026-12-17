@@ -9,11 +9,13 @@
  * is the one a machine's plugin store writes to its own `index.json`, so a client that
  * reads one reads the other.
  *
- * Besides the metadata, each entry carries the URLs this site serves its `icon.svg` and
- * its `README.md` at — the package's own two files, downloaded from the tarball the
- * entry's `integrity` pins and kept in the published tree (see assets.ts), so a
- * deployment's server draws an uninstalled entry's card and readme from this cache
- * rather than from wherever the package happens to live.
+ * Besides the metadata, each entry carries the URLs this site serves its `icon.svg`, its
+ * `README.md` and its `color-icon.svg` at (both icons with their pin, `iconIntegrity` and
+ * `colorIconIntegrity`, the sha512 of the served bytes, and the mark with `iconTint` when it
+ * paints with `currentColor` alone) — the package's own files, downloaded from the tarball the entry's
+ * `integrity` pins and kept in the published tree (see assets.ts), so a deployment's server
+ * draws an uninstalled entry's card and readme from this cache rather than from wherever the
+ * package happens to live.
  *
  * The build is a full rebuild from the tree, every time (typst's bundler works the same
  * way). There is no incremental state to drift, and `updatedAt` comes from the
@@ -24,7 +26,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { ManifestError, parseManifest } from "@prismshadow/penguin-plugin-index";
 import semver from "semver";
-import { collectAssets } from "./assets.js";
+import { collectAssets, publishAssets } from "./assets.js";
 import { publishedChannels, type PublishedChannel } from "./lib/channels.js";
 import { lastCommitTimestamp, listManifestFiles } from "./lib/git.js";
 
@@ -53,9 +55,9 @@ interface IndexEntry {
 
 const root = process.cwd();
 const outDir = path.join(root, process.env.OUT_DIR ?? "dist");
-// The published tree carries each entry's icon and README.md, downloaded from the tarball
-// the entry pins and served from this site; `.assets/` is the content-addressed cache a
-// rebuild copies from instead of re-downloading.
+// The published tree carries each entry's icons and README.md, downloaded from the tarball
+// the entry pins and served from this site; `.assets/` is the cache a rebuild copies from
+// instead of re-downloading.
 const cacheRoot = path.join(root, ".assets");
 
 const entries: IndexEntry[] = [];
@@ -77,7 +79,7 @@ for (const file of listManifestFiles(root)) {
     yanked += 1;
     continue;
   }
-  // The package's own icon and README, served from this site. A tarball that will not
+  // The package's own icons and README, served from this site. A tarball that will not
   // download, or one whose bytes are not what the manifest pins, breaks the build — a
   // published index that promises files it does not serve is worse than one that names
   // no such files.
@@ -130,11 +132,10 @@ entries.sort(
 
 fs.mkdirSync(outDir, { recursive: true });
 // The served assets: what the build fetched (or copied from the cache) for the entries it
-// published. Copied whole — the cache holds only icon.svg and README.md files, addressed by
-// name and version, so a yanked entry's files are dead weight, not a leak.
-if (fs.existsSync(cacheRoot)) {
-  fs.cpSync(cacheRoot, path.join(outDir, "assets"), { recursive: true });
-}
+// published. Copied whole but for the cache's markers — the cache holds only the package-root
+// files assets.ts extracts, addressed by name and version, so a yanked entry's files are dead
+// weight, not a leak.
+publishAssets(cacheRoot, path.join(outDir, "assets"));
 const payload = JSON.stringify(entries);
 fs.writeFileSync(path.join(outDir, "index.json"), payload);
 fs.mkdirSync(path.join(outDir, "index", "v1"), { recursive: true });

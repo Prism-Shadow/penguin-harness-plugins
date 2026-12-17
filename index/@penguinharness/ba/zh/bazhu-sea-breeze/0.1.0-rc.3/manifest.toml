@@ -1,0 +1,18 @@
+name = "@penguinharness/bazhu-sea-breeze"
+version = "0.1.0-rc.3"
+description = "A short SVG animation of a pelican cycling along the sea in the breeze. By 白龙娘 on 粑猪游戏厅, made with GPT-6.3 Astra. Runs offline. The original work has no stated license. See NOTICE.md."
+authors = ["Prism-Shadow <https://github.com/Prism-Shadow>", "白龙娘 <https://play.gros-michel.com/animations/e684b6d1a8bd365d/details/>"]
+license = "SEE LICENSE IN NOTICE.md"
+repository = "https://github.com/Prism-Shadow/penguin-harness-apps/tree/b3c30f24bed388ad569b037065dcd672e48c4c05/plugins/bazhu-sea-breeze"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-apps/blob/b3c30f24bed388ad569b037065dcd672e48c4c05/plugins/bazhu-sea-breeze/NOTICE.md"
+title = "Sea Breeze · Pelican Ride"
+title_zh = "乘着海风 · 鹈鹕骑行动画"
+description_zh = "鹈鹕迎着海风沿海骑行的 SVG 短动画。白龙娘发布于粑猪游戏厅，由 GPT-6.3 Astra 生成，离线运行。原作未声明许可，详见包内 NOTICE.md。"
+keywords = ["penguin-plugin", "workbench", "animation", "bazhu", "arcade"]
+categories = ["entertainment"]
+owners = ["hiyouga"]
+integrity = "sha512-c/xogXB+o/ie9U5VsN72cEmLbbRrszHx8G5pbVOiDadkCNHqP1x/qgzTfnIBDiYX0QfrAtZU9UpQ1QmPto5CmQ=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-apps/releases/download/v2026.12.16/bazhu-sea-breeze-0.1.0-rc.3.tgz"

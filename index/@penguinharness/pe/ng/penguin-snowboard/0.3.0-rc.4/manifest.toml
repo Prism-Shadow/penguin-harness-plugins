@@ -1,0 +1,18 @@
+name = "@penguinharness/penguin-snowboard"
+version = "0.3.0-rc.4"
+description = "Ride an endless Antarctic ridge or race through the gates. Chain tricks, collect stars and beat your distance record."
+authors = [ "Prism-Shadow <https://github.com/Prism-Shadow>" ]
+license = "Apache-2.0"
+repository = "https://github.com/Prism-Shadow/penguin-harness-apps"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-apps/tree/v2026.12.16/plugins/penguin-snowboard"
+title = "Frostline · Snowboarding"
+title_zh = "雪线滑手 · 企鹅单板滑雪"
+description_zh = "企鹅单板滑雪。跳过雪脊，腾空做出翻转，顺着坡面着陆得分，摔倒后可以爬起继续。"
+keywords = [ "penguin-plugin", "penguinharness", "workbench", "snowboard", "game" ]
+categories = [ "entertainment" ]
+owners = [ "hiyouga" ]
+integrity = "sha512-NJROSAroHUvRHUPD4l38f/00ADNSKlLsKqmvJQ5fOqsv9N8Ibj4T9TurD8ghfXZ/RY8m3X+yeR/d0M9GLOULBw=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-apps/releases/download/v2026.12.16/penguin-snowboard-0.3.0-rc.4.tgz"

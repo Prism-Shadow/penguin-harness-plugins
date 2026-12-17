@@ -1,0 +1,18 @@
+name = "@penguinharness/character-chat"
+version = "0.3.0-rc.5"
+description = "AI character chat: a stage where an original character with a face, moods, a scene and a memory book talks with you, a card editor for characters of your own, and a Skill that lets the Agent play a character in the ordinary chat."
+authors = [ "Prism-Shadow <https://github.com/Prism-Shadow>" ]
+license = "Apache-2.0"
+repository = "https://github.com/Prism-Shadow/penguin-harness-apps"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-apps/tree/v2026.12.16/plugins/character-chat"
+title = "AI Character Chat"
+title_zh = "AI 角色对话"
+description_zh = "AI 角色对话：角色有表情、有场景，会记住你们聊过的事，友谊随天数加深。自带四个原创角色，也可以自己写角色卡，或让 Agent 替你写。Skill 让 Agent 在普通对话里也能用角色的口吻说话和做事。"
+keywords = [ "penguin-plugin", "penguinharness", "skills", "workbench", "character" ]
+categories = [ "entertainment" ]
+owners = [ "hiyouga" ]
+integrity = "sha512-owfDL3hE5qON91R5E9EktI3n51K8ih/lhYbYVSjIf+QdmTCwKF0suLxiDn2kkE89+w78O7ReW7WjvU+2blJ6Kg=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-apps/releases/download/v2026.12.16/character-chat-0.3.0-rc.5.tgz"

@@ -10,35 +10,57 @@
 # behind one address shares, and it is served by the same CDN as the installers. Pages keeps
 # serving the human-facing page (deploy.yml); this is the machine-facing copy.
 #
-# Every six hours rather than on push: the index changes when a submission merges, and a
-# deployment caches it for 30 minutes anyway, so a fixed cadence costs nothing a push trigger
-# would have saved and keeps the asset fresh when `updatedAt` moves under an unchanged tree.
+# Triggered on push to `main` (with a 2-minute debounce so rapid back-to-back merges coalesce
+# into a single build/upload), plus a six-hourly off-the-hour schedule fallback (GitHub Actions
+# drops or delays scheduled crons under load, so `push` keeps the release asset and
+# `plugins.penguin.ooo` fresh within minutes while the schedule acts as a safety net).
 name: Nightly index
 
 on:
+  push:
+    branches: [main]
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: "17 */6 * * *"
   workflow_dispatch:
 
-# Never two writers on one asset. Not cancel-in-progress: a half-replaced asset is what
-# every deployment would then read.
-concurrency:
-  group: nightly-index
-  cancel-in-progress: false
-
 permissions:
-  contents: write
+  contents: read
 
 jobs:
+  # Debounce rapid pushes to `main`: a newer push cancels the sleeping job before `publish`
+  # starts, without ever interrupting an in-flight release asset upload (which runs under its
+  # own non-cancelling concurrency group below). Skipped on `schedule` and `workflow_dispatch`.
+  debounce:
+    name: Debounce pushes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: github.event_name == 'push' && github.repository == 'Prism-Shadow/penguin-harness-plugins'
+    concurrency:
+      group: nightly-index-debounce
+      cancel-in-progress: true
+    steps:
+      - name: Wait 2m for consecutive merges to settle
+        run: sleep 120
+
   publish:
     name: Replace the nightly index asset
+    needs: debounce
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    if: github.repository == 'Prism-Shadow/penguin-harness-plugins'
+    if: always() && !cancelled() && (needs.debounce.result == 'success' || needs.debounce.result == 'skipped') && github.repository == 'Prism-Shadow/penguin-harness-plugins'
+    # Never two writers on one asset. Not cancel-in-progress: a half-replaced asset is what
+    # every deployment would then read.
+    concurrency:
+      group: nightly-index-publish
+      cancel-in-progress: false
+    permissions:
+      contents: write
     steps:
-      # Full history: `updatedAt` comes from each manifest's last commit.
+      # Full history on `main`: `updatedAt` comes from each manifest's last commit, and
+      # checking out `main` ensures a queued publish always builds the latest merged tree.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: main
           fetch-depth: 0
 
       - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10

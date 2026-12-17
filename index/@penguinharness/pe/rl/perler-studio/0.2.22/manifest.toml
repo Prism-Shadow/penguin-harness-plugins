@@ -1,0 +1,18 @@
+name = "@penguinharness/perler-studio"
+version = "0.2.22"
+description = "Turns a picture into a perler-bead pattern with a bead grid, a colour legend, per-colour bead counts, the number of boards and the finished size."
+authors = [ "Prism-Shadow <https://github.com/Prism-Shadow>" ]
+license = "Apache-2.0"
+repository = "https://github.com/Prism-Shadow/penguin-harness-apps"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-apps/tree/v2026.12.16/plugins/perler-studio"
+title = "Perler Studio · Bead Patterns"
+title_zh = "拼豆创作工作台"
+description_zh = "上传一张图片即可生成拼豆图纸：豆形网格、色号图例、每色颗数、拼板数量与成品尺寸，可导出 PNG、CSV、JSON 与打印页。"
+keywords = [ "penguin-plugin", "penguinharness", "workbench", "perler-beads", "pixel-art" ]
+categories = [ "entertainment" ]
+owners = [ "hiyouga" ]
+integrity = "sha512-e1oiTw9wLkTifWgH4lAhokcrXihu+DcHX1jdQ+UfAUUM7uQ6tan8mrwa78TLQOR4Y+Qt+MkX+CbgRQ0CMQT75A=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-apps/releases/download/v2026.12.16/perler-studio-0.2.22.tgz"
