@@ -15,21 +15,18 @@
  * a shell on the machine that publishes our index — the one supply-chain step this
  * repository exists to keep honest.
  */
-import { createHash } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import {
-  archiveIntegrity,
   installFromLock,
-  packageFiles,
   runNpm,
   type Manifest,
   type NpmRunner,
 } from "@prismshadow/penguin-plugin-index";
 import { NPM_REGISTRY, npmTarballUrl } from "./channels.js";
+import { downloadToFile } from "./download.js";
 import { probeLibrary } from "./library.js";
-import { MAX_ENTRY_BYTES } from "./vocabulary.js";
 
 /** The flags of any install — the lock's `npm ci` and a channel's tarball alike. */
 const INSTALL_FLAGS_SHARED = [
@@ -153,9 +150,8 @@ export function probePackage(root: string): string[] {
 }
 
 /**
- * Installs the entry from its lock into a scratch prefix and compares what it produced
- * with the manifest: the integrity, the size, and the static probe. `npm` is injectable
- * so tests never reach a registry.
+ * Installs the entry from its lock into a scratch prefix and runs the static probe.
+ * `npm` is injectable so tests never reach a registry.
  */
 export async function checkContent(
   manifest: Manifest,
@@ -175,15 +171,7 @@ export async function checkContent(
     if (!fs.existsSync(path.join(pkgDir, "package.json"))) {
       return [`installing from package-lock.json produced no ${manifest.name}`];
     }
-    const problems: string[] = [];
-    const { size } = await archiveIntegrity(await packageFiles(pkgDir, prefix));
-    if (size > MAX_ENTRY_BYTES) {
-      problems.push(
-        `the package archives to ${size} bytes, over the ${MAX_ENTRY_BYTES} byte limit`,
-      );
-    }
-    problems.push(...probePackage(pkgDir));
-    return problems;
+    return probePackage(pkgDir);
   } finally {
     fs.rmSync(prefix, { recursive: true, force: true });
   }
@@ -331,7 +319,17 @@ function probeNodeLinuxX64Runtime(root: string, manifest: Manifest): string[] {
  */
 export async function checkChannels(
   manifest: Manifest,
-  { fetchImpl = fetch, npm = runNpm }: { fetchImpl?: typeof fetch; npm?: NpmRunner } = {},
+  {
+    fetchImpl = fetch,
+    npm = runNpm,
+    signal,
+    timeoutMs,
+  }: {
+    fetchImpl?: typeof fetch;
+    npm?: NpmRunner;
+    signal?: AbortSignal;
+    timeoutMs?: number;
+  } = {},
 ): Promise<string[]> {
   const problems: string[] = [];
   const isOfficialRuntime = manifest.name === NODE_LINUX_X64_RUNTIME;
@@ -349,37 +347,20 @@ export async function checkChannels(
   for (const channel of manifest.channels) {
     if (channel.url === undefined) continue; // the npm channel: covered by checkAgainstNpm
     const label = `channel "${channel.kind}" (${channel.url})`;
-    let tarball: Buffer;
-    try {
-      const res = await fetchImpl(channel.url);
-      if (!res.ok) {
-        problems.push(`${label}: the URL answered HTTP ${res.status}`);
-        continue;
-      }
-      const buf = Buffer.from(await res.arrayBuffer());
-      if (buf.length > MAX_ENTRY_BYTES) {
-        problems.push(
-          `${label}: the tarball is ${buf.length} bytes, over the ${MAX_ENTRY_BYTES} limit`,
-        );
-        continue;
-      }
-      tarball = buf;
-    } catch (err) {
-      problems.push(`${label}: ${err instanceof Error ? err.message : err}`);
-      continue;
-    }
-    const digest = createHash("sha512").update(tarball).digest("base64");
-    const served = `sha512-${digest}`;
-    if (served !== manifest.integrity) {
-      problems.push(
-        `${label}: the tarball's hash is ${served}, the manifest pins ${manifest.integrity}`,
-      );
-      continue;
-    }
     const prefix = fs.mkdtempSync(path.join(os.tmpdir(), "penguin-channel-"));
     try {
       const file = path.join(prefix, "package.tgz");
-      fs.writeFileSync(file, tarball);
+      const { integrity: served } = await downloadToFile(channel.url, file, {
+        fetchImpl,
+        ...(signal !== undefined ? { signal } : {}),
+        ...(timeoutMs !== undefined ? { timeoutMs } : {}),
+      });
+      if (served !== manifest.integrity) {
+        problems.push(
+          `${label}: the tarball's hash is ${served}, the manifest pins ${manifest.integrity}`,
+        );
+        continue;
+      }
       await npm(["install", file, "--install-strategy=nested", ...INSTALL_FLAGS_SHARED], prefix);
       const pkgDir = path.join(prefix, "node_modules", ...manifest.name.split("/"));
       if (!fs.existsSync(path.join(pkgDir, "package.json"))) {

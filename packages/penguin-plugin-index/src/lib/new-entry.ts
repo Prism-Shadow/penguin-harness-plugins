@@ -7,7 +7,6 @@
  * `pnpm check-npm` verify, and both write `manifest.toml` with empty `categories` and `owners`
  * for the submitter to fill in.
  */
-import { createHash } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -27,8 +26,8 @@ import {
 } from "@prismshadow/penguin-plugin-index";
 import semver from "semver";
 import { stringify as stringifyToml } from "smol-toml";
+import { downloadToFile } from "./download.js";
 import { fetchPackument, probePackage, repositoryUrl, type Packument } from "./npm.js";
-import { MAX_ENTRY_BYTES } from "./vocabulary.js";
 
 const CHANNEL_KIND_PATTERN = /^[a-z0-9][a-z0-9-]{0,19}$/;
 const KEYWORD_PATTERN = /^[a-z0-9][a-z0-9-]{0,19}$/;
@@ -53,6 +52,8 @@ export interface CreateNewEntryDeps {
   resolveLockFn?: typeof resolveLock;
   installFromLockFn?: typeof installFromLock;
   fetchPackumentFn?: (name: string) => Promise<Packument>;
+  signal?: AbortSignal;
+  timeoutMs?: number;
   log?: (line: string) => void;
 }
 
@@ -237,6 +238,8 @@ export async function createNewEntry(
     resolveLockFn = resolveLock,
     installFromLockFn = installFromLock,
     fetchPackumentFn = (name) => fetchPackument(name, fetchImpl),
+    signal,
+    timeoutMs,
     log = console.log,
   }: CreateNewEntryDeps = {},
 ): Promise<CreateNewEntryResult> {
@@ -274,20 +277,12 @@ export async function createNewEntry(
       const installDir = path.join(scratch, "install");
       fs.mkdirSync(installDir);
       log(`Fetching ${target.url}…`);
-      const res = await fetchImpl(target.url);
-      if (!res.ok) {
-        throw new Error(`fetching ${target.url} answered HTTP ${res.status}`);
-      }
-      const tarball = Buffer.from(await res.arrayBuffer());
-      if (tarball.length > MAX_ENTRY_BYTES) {
-        throw new Error(
-          `tarball is ${tarball.length} bytes, over the ${MAX_ENTRY_BYTES} byte limit`,
-        );
-      }
-      integrity = `sha512-${createHash("sha512").update(tarball).digest("base64")}`;
-      size = tarball.length;
       const tarballFile = path.join(installDir, "package.tgz");
-      fs.writeFileSync(tarballFile, tarball);
+      ({ integrity, size } = await downloadToFile(target.url, tarballFile, {
+        fetchImpl,
+        ...(signal !== undefined ? { signal } : {}),
+        ...(timeoutMs !== undefined ? { timeoutMs } : {}),
+      }));
       log("Installing tarball (scripts disabled)…");
       await npm(["install", tarballFile, ...TARBALL_INSTALL_FLAGS], installDir);
 
