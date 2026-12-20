@@ -277,3 +277,143 @@ describe("checkChannels", () => {
     );
   });
 });
+
+describe("checkChannels official Node-only Linux x64 runtime", () => {
+  const RT_NAME = "@prismshadow/penguin-runtime-node-linux-x64";
+  const RT_VERSION = "24.18.0";
+  const RT_URL =
+    "https://github.com/Prism-Shadow/penguin-harness/releases/download/plugins/runtime-node/24.18.0/prismshadow-penguin-runtime-node-linux-x64-24.18.0.tgz";
+  const RT_TARBALL = Buffer.from("official-runtime-tarball");
+
+  function rtManifest(overrides: Partial<Manifest> = {}): Manifest {
+    return {
+      ...MANIFEST,
+      name: RT_NAME,
+      version: RT_VERSION,
+      license: "Apache-2.0",
+      repository: "https://github.com/Prism-Shadow/penguin-harness",
+      integrity: `sha512-${createHash("sha512").update(RT_TARBALL).digest("base64")}`,
+      channels: [{ kind: "github", url: RT_URL }],
+      ...overrides,
+    };
+  }
+
+  function installRuntime(
+    pkgOverrides: Record<string, unknown> = {},
+    mutate?: (pkgDir: string) => void,
+  ): NpmRunner {
+    return async (_args, cwd) => {
+      const pkgDir = path.join(cwd, "node_modules", ...RT_NAME.split("/"));
+      fs.mkdirSync(path.join(pkgDir, "bin"), { recursive: true });
+      fs.writeFileSync(
+        path.join(pkgDir, "package.json"),
+        JSON.stringify({
+          name: RT_NAME,
+          version: RT_VERSION,
+          license: "Apache-2.0",
+          os: ["linux"],
+          cpu: ["x64"],
+          penguin: {
+            kind: "runtime",
+            runtime: "node",
+            executable: "bin/node",
+            os: ["linux"],
+            arch: ["x64"],
+          },
+          ...pkgOverrides,
+        }),
+      );
+      fs.writeFileSync(path.join(pkgDir, "LICENSE"), "Apache-2.0\n");
+      fs.writeFileSync(path.join(pkgDir, "NODE-LICENSE"), "MIT\n");
+      const nodeBin = path.join(pkgDir, "bin", "node");
+      fs.writeFileSync(nodeBin, "binary");
+      fs.chmodSync(nodeBin, 0o755);
+      mutate?.(pkgDir);
+    };
+  }
+
+  const serveRuntime = (async () =>
+    new Response(new Uint8Array(RT_TARBALL), { status: 200 })) as typeof fetch;
+
+  it("admits the official M1 runtime at its exact GitHub release URL", async () => {
+    expect(
+      await checkChannels(rtManifest(), { fetchImpl: serveRuntime, npm: installRuntime() }),
+    ).toEqual([]);
+  });
+
+  it("rejects wrong URLs, mirrors, extra channels, and npm-only channels before fetching", async () => {
+    let fetches = 0;
+    const fetchImpl = (async () => {
+      fetches += 1;
+      return new Response("", { status: 200 });
+    }) as typeof fetch;
+    for (const channels of [
+      [{ kind: "tarball", url: RT_URL }],
+      [{ kind: "github", url: RT_URL.replace("Prism-Shadow", "evil") }],
+      [{ kind: "github", url: RT_URL.replace("24.18.0", "24.19.0") }],
+      [
+        { kind: "github", url: RT_URL },
+        { kind: "tarball", url: "https://mirror.example/x.tgz" },
+      ],
+      [{ kind: "npm" }],
+    ]) {
+      const problems = await checkChannels(rtManifest({ channels }), {
+        fetchImpl,
+        npm: async () => {},
+      });
+      expect(problems).toEqual([expect.stringContaining("must use only github channel")]);
+    }
+    expect(fetches).toBe(0);
+  });
+
+  it("rejects non-official names, mismatched metadata, JS entries/scripts/deps, symlinks, and non-exec bin/node", async () => {
+    // Another package name cannot bypass the ordinary ESM probe even with runtime metadata.
+    const impostor: NpmRunner = async (_args, cwd) => {
+      await installRuntime({ name: "@prismshadow/fake-runtime" })([], cwd);
+      fs.renameSync(
+        path.join(cwd, "node_modules", ...RT_NAME.split("/")),
+        path.join(cwd, "node_modules", "@prismshadow", "fake-runtime"),
+      );
+    };
+    expect(
+      await checkChannels(rtManifest({ name: "@prismshadow/fake-runtime" }), {
+        fetchImpl: serveRuntime,
+        npm: impostor,
+      }),
+    ).toEqual(expect.arrayContaining([expect.stringContaining('"type": "module"')]));
+
+    // Malformed runtime packages under the official name are rejected statically.
+    const badCases: Array<[string, NpmRunner]> = [
+      ["must match", installRuntime({ version: "24.19.0" })],
+      ["M1 Node runtime metadata", installRuntime({ os: ["darwin"] })],
+      ["JS entry points", installRuntime({ scripts: { postinstall: "true" } })],
+      ["JS entry points", installRuntime({ dependencies: { left: "1.0.0" } })],
+      ["JS entry points", installRuntime({ type: "module", main: "./index.js" })],
+      [
+        "regular file",
+        installRuntime({}, (dir) => {
+          fs.unlinkSync(path.join(dir, "bin", "node"));
+          fs.symlinkSync(path.join(dir, "LICENSE"), path.join(dir, "bin", "node"));
+        }),
+      ],
+      [
+        "symlinks",
+        installRuntime({}, (dir) => {
+          fs.rmSync(path.join(dir, "bin"), { recursive: true, force: true });
+          fs.symlinkSync(dir, path.join(dir, "bin"));
+        }),
+      ],
+      ["NODE-LICENSE", installRuntime({}, (dir) => fs.unlinkSync(path.join(dir, "NODE-LICENSE")))],
+    ];
+    if (process.platform !== "win32") {
+      badCases.push([
+        "must be executable",
+        installRuntime({}, (dir) => fs.chmodSync(path.join(dir, "bin", "node"), 0o644)),
+      ]);
+    }
+    for (const [needle, npm] of badCases) {
+      const problems = await checkChannels(rtManifest(), { fetchImpl: serveRuntime, npm });
+      expect(problems.join(" ")).toContain(needle);
+    }
+  });
+});

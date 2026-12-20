@@ -241,6 +241,87 @@ export async function checkAgainstNpm(
   return problems;
 }
 
+const NODE_LINUX_X64_RUNTIME = "@prismshadow/penguin-runtime-node-linux-x64";
+
+function officialNodeRuntimeUrl(version: string): string {
+  return `https://github.com/Prism-Shadow/penguin-harness/releases/download/plugins/runtime-node/${version}/prismshadow-penguin-runtime-node-linux-x64-${version}.tgz`;
+}
+
+function isSingle(value: unknown, expected: string): boolean {
+  return Array.isArray(value) && value.length === 1 && value[0] === expected;
+}
+
+function hasKeys(value: unknown): boolean {
+  return (
+    value !== undefined &&
+    value !== false &&
+    (typeof value !== "object" || value === null || Object.keys(value).length > 0)
+  );
+}
+
+/** Static probe for the official M1 Node-only Linux x64 runtime (GitHub release channel only). */
+function probeNodeLinuxX64Runtime(root: string, manifest: Manifest): string[] {
+  const problems: string[] = [];
+  if (
+    fs.lstatSync(root).isSymbolicLink() ||
+    fs.lstatSync(path.join(root, "package.json")).isSymbolicLink() ||
+    fs.lstatSync(path.join(root, "bin"), { throwIfNoEntry: false })?.isSymbolicLink()
+  ) {
+    return ["runtime package must not use symlinks"];
+  }
+  const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8")) as Record<
+    string,
+    unknown
+  >;
+  if (pkg.name !== manifest.name || pkg.version !== manifest.version) {
+    problems.push(`runtime package.json must match ${manifest.name}@${manifest.version}`);
+  }
+  const p =
+    typeof pkg.penguin === "object" && pkg.penguin !== null
+      ? (pkg.penguin as Record<string, unknown>)
+      : null;
+  if (
+    !isSingle(pkg.os, "linux") ||
+    !isSingle(pkg.cpu, "x64") ||
+    p?.kind !== "runtime" ||
+    p.runtime !== "node" ||
+    p.executable !== "bin/node" ||
+    !isSingle(p.os, "linux") ||
+    !isSingle(p.arch, "x64") ||
+    p.entry !== undefined
+  ) {
+    problems.push("runtime package.json must declare Linux x64 M1 Node runtime metadata");
+  }
+  const has = (rel: string) =>
+    fs.lstatSync(path.join(root, rel), { throwIfNoEntry: false }) !== undefined;
+  if (
+    pkg.type !== undefined ||
+    pkg.main !== undefined ||
+    pkg.exports !== undefined ||
+    has("index.js") ||
+    has("ifaces.json") ||
+    hasKeys(pkg.scripts) ||
+    hasKeys(pkg.dependencies) ||
+    hasKeys(pkg.optionalDependencies) ||
+    hasKeys(pkg.peerDependencies) ||
+    hasKeys(pkg.bundledDependencies) ||
+    hasKeys(pkg.bundleDependencies)
+  ) {
+    problems.push(
+      "runtime package must not declare JS entry points, ifaces, scripts, or dependencies",
+    );
+  }
+  for (const rel of ["bin/node", "LICENSE", "NODE-LICENSE"] as const) {
+    const st = fs.lstatSync(path.join(root, rel), { throwIfNoEntry: false });
+    if (!st?.isFile() || st.size === 0) {
+      problems.push(`runtime package requires non-empty regular file "${rel}"`);
+    } else if (rel === "bin/node" && process.platform !== "win32" && (st.mode & 0o111) === 0) {
+      problems.push('runtime "bin/node" must be executable');
+    }
+  }
+  return problems;
+}
+
 /**
  * Checks the entry's URL channels: each tarball is fetched and hashed — npm's own
  * `sha512-<base64>` format, compared against the entry's single `integrity`, because
@@ -253,6 +334,18 @@ export async function checkChannels(
   { fetchImpl = fetch, npm = runNpm }: { fetchImpl?: typeof fetch; npm?: NpmRunner } = {},
 ): Promise<string[]> {
   const problems: string[] = [];
+  const isOfficialRuntime = manifest.name === NODE_LINUX_X64_RUNTIME;
+  if (isOfficialRuntime) {
+    const expectedUrl = officialNodeRuntimeUrl(manifest.version);
+    const only = manifest.channels.length === 1 ? manifest.channels[0] : undefined;
+    if (
+      /[\\/]|\.\./.test(manifest.version) ||
+      only?.kind !== "github" ||
+      only.url !== expectedUrl
+    ) {
+      return [`official runtime "${manifest.name}" must use only github channel "${expectedUrl}"`];
+    }
+  }
   for (const channel of manifest.channels) {
     if (channel.url === undefined) continue; // the npm channel: covered by checkAgainstNpm
     const label = `channel "${channel.kind}" (${channel.url})`;
@@ -293,7 +386,10 @@ export async function checkChannels(
         problems.push(`${label}: installing the tarball produced no ${manifest.name}`);
         continue;
       }
-      problems.push(...probePackage(pkgDir).map((problem) => `${label}: ${problem}`));
+      const found = isOfficialRuntime
+        ? probeNodeLinuxX64Runtime(pkgDir, manifest)
+        : probePackage(pkgDir);
+      problems.push(...found.map((problem) => `${label}: ${problem}`));
     } catch (err) {
       problems.push(`${label}: ${err instanceof Error ? err.message : err}`);
     } finally {
