@@ -1,0 +1,18 @@
+name = "@penguinharness/cloudy-planet"
+version = "1.0.1"
+description = "Cloudy Planet is an illustrated companion workbench for chats and mood journaling."
+authors = ["Chloe-nly <@Chloe-nly>"]
+license = "Apache-2.0"
+repository = "https://github.com/Prism-Shadow/penguin-harness-apps"
+homepage = "https://github.com/Chloe-nly/penguin-harness-apps/tree/cloudy-planet-v1.0.1/plugins/cloudy-planet"
+title = "Cloudy Planet"
+title_zh = "云上星球"
+description_zh = "和云团聊天，在手账里记录今天的心情。"
+keywords = ["workbench","companion","journaling"]
+categories = ["learning-life"]
+owners = ["Chloe-nly"]
+integrity = "sha512-R82eHawhAwkkD2vnD8JPlQC64shRe5pGULh3bAYwmt8+6MT2hOXEW5DJ2B69mmNRT1WA8hXt+2wfVfxwzZ3HcQ=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Chloe-nly/penguin-harness-apps/releases/download/cloudy-planet-v1.0.1/cloudy-planet-1.0.1.tgz"
