@@ -1,0 +1,18 @@
+name = "@penguinharness/ema-persona-sakana"
+version = "0.1.2"
+description = "Built-in EMA character card plugin: Sakana (大肥鱼 / sakana-kawaii), registered via UseEmaPlugin.personas contribution slot."
+authors = [ "Ema Fan Club" ]
+license = "Apache-2.0"
+repository = "https://github.com/EmaFanClub/EverMemoryArchive"
+title = "EMA Persona: Sakana"
+title_zh = "EMA 角色卡：大肥鱼"
+description_zh = "EMA 内置角色卡插件：大肥鱼（sakana-kawaii），安装后自动注册到 EMA 工作台的角色卡目录中。"
+keywords = [ "penguin-plugin", "penguinharness", "ema", "ema-persona", "evermemoryarchive" ]
+categories = [ "entertainment", "learning-life" ]
+owners = [ "Myriad-Dreamin" ]
+integrity = "sha512-3cPuO4mGmJI/CG4JiGfTN5FFOSbyOdieB+juZPKLIjeFGGa0r934A2SGkYZHra0zzV2UN2B6OsUcee4I9gIZqQ=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/EmaFanClub/EverMemoryArchive/releases/download/v0.1.2/penguinharness-ema-persona-sakana-0.1.2.tgz"
+

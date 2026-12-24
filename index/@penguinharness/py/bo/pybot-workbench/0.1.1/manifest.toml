@@ -1,0 +1,19 @@
+name = "@penguinharness/pybot-workbench"
+version = "0.1.1"
+description = "Chat locally with a pure-Python rule-based bot, inspect the decision trace behind each reply, and let an Agent evolve its rules under regression tests and judge scoring."
+authors = [ "Huster-LiShuangJia <https://github.com/Huster-LiShuangJia>" ]
+license = "Apache-2.0"
+repository = "https://github.com/Prism-Shadow/penguin-harness-apps"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-apps/tree/pybot-workbench-v0.1.1/plugins/pybot-workbench"
+title = "PyBot · Self-Evolving Bot"
+title_zh = "PyBot · 自进化规则机器人"
+description_zh = "与纯 Python 规则机器人在本地对话，查看每条回复背后的决策链路，并让 Agent 在回归测试与评分把关下自动进化规则。"
+keywords = [ "penguin-plugin", "workbench", "pybot", "rsi", "self-evolution" ]
+categories = [ "software-development" ]
+owners = [ "Huster-LiShuangJia", "hiyouga" ]
+integrity = "sha512-Yvf173dervdFAvVDNGNjECm+eO6A8rG5Bwk6bRhREK4iWD4h3So3xZlm3UQvIVun0L1tWdmoyH7Zrjx5FfmV2w=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-apps/releases/download/pybot-workbench-v0.1.1/pybot-workbench-0.1.1.tgz"
+

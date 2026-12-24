@@ -1,0 +1,19 @@
+name = "@penguinharness/pet-live2d-cubism"
+version = "0.1.0"
+description = "The pet's official Cubism figure driver: draws the pet with the Live2D Cubism Web SDK on the model the operator supplies, behind the pet plugin's figure contract."
+authors = [ "Prism-Shadow <https://github.com/Prism-Shadow>" ]
+license = "Apache-2.0"
+repository = "https://github.com/Prism-Shadow/penguin-harness-pet"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-pet/tree/v0.1.0/plugins/pet-live2d-cubism"
+title = "Pet · Live2D (Cubism)"
+title_zh = "宠物 · Live2D（Cubism）"
+description_zh = "用 Live2D 官方 Cubism Web SDK 画宠物：模型包由使用方自行准备，放在服务器本地目录，不随本插件分发。"
+keywords = [ "penguin-plugin", "penguinharness", "pet", "live2d", "cubism" ]
+categories = [ "entertainment" ]
+owners = [ "Myriad-Dreamin", "hiyouga" ]
+integrity = "sha512-F7btkIPPzxcX4TTI+br1qPSUk9lhtQCH56xNSm3ucwH8nYZHvhGkn+iUwEBlP2OwwiAfutDDd59kCgaAgNcfUg=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-pet/releases/download/v0.1.0/penguinharness-pet-live2d-cubism-0.1.0.tgz"
+

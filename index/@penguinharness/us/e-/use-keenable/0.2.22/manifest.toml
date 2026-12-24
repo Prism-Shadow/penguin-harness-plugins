@@ -1,0 +1,18 @@
+name = "@penguinharness/use-keenable"
+version = "0.2.22"
+description = "Search the web and read pages as markdown with Keenable: a keyless MCP server and a curl skill, with an optional vault-stored API key for higher rate limits."
+authors = ["Prism-Shadow <https://github.com/Prism-Shadow>"]
+license = "Apache-2.0"
+repository = "https://github.com/Prism-Shadow/penguin-harness-apps"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-apps/tree/v2026.12.14/plugins/use-keenable"
+title = "Keenable Search"
+title_zh = "Keenable 搜索"
+description_zh = "用 Keenable 做网络搜索与页面读取，无需 API key。"
+keywords = ["penguin-plugin", "penguinharness", "skills"]
+categories = ["office-productivity"]
+owners = ["hiyouga"]
+integrity = "sha512-kAcwqlobODyD188083Hs7xaKN+XFx83/YE1ewLm8q28S9+t7CwI7By2y6qo4k+wRcRjKw7JUMf0krbZOQAxR5w=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-apps/releases/download/v2026.12.14/use-keenable-0.2.22.tgz"

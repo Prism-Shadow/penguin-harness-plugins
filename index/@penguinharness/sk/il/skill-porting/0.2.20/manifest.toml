@@ -1,0 +1,19 @@
+name = "@penguinharness/skill-porting"
+version = "0.2.20"
+description = "Port from other ecosystems after reviewing every file: skills into this agent, a whole plugin into a PenguinHarness plugin package on the server, or another coding tool's agent (Claude Code, Codex and others) into a new Agent."
+authors = [ "Prism-Shadow <https://github.com/Prism-Shadow>" ]
+license = "Apache-2.0"
+repository = "https://github.com/Prism-Shadow/penguin-harness-apps"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-apps/tree/skill-porting-v0.2.20/plugins/skill-porting"
+title = "External Plugin Porting"
+title_zh = "外部插件移植"
+description_zh = "审阅每个文件后从外部生态移植：把 Skill 装进本 Agent，把整个插件转成 PenguinHarness 插件包装到服务端，或把其他编码工具（Claude Code、Codex 等）的 Agent 迁移成新 Agent。"
+keywords = [ "penguin-plugin", "penguinharness", "skills" ]
+categories = [ "ai-app-development" ]
+owners = [ "hiyouga" ]
+integrity = "sha512-lEMU4MVzXo7fk40xh7QsVTzE7YAqWVNsn7PI4wVkZ9dNFaYrDZ7y+0/XCUrSWp4o3ic6WcTJV05VS6GzP0fWlQ=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-apps/releases/download/skill-porting-v0.2.20/skill-porting-0.2.20.tgz"
+

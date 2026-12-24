@@ -1,0 +1,18 @@
+name = "penguin-harness-obelisk"
+version = "0.3.2"
+description = "Recover engineering decisions from Penguin, Claude Code, Codex and DeepSeek Harness sessions in this workspace. Search locally, cite the original messages and tool results, and optionally trace changes and dependencies with Graph View."
+authors = [ "ussumer <https://github.com/ussumer>" ]
+license = "MIT"
+repository = "https://github.com/ussumer/obelisk-plugin"
+homepage = "https://github.com/ussumer/obelisk-plugin#readme"
+title = "Obelisk"
+title_zh = "Obelisk · 跨会话记忆检索"
+description_zh = "从当前工作区的 Penguin、Claude Code、Codex 和 DeepSeek Harness 历史中找回工程决策，核对当时的工具调用和结果。默认在本地检索，附原文引用。可选图视图用于追踪结论变化和依赖。"
+keywords = [ "penguin-plugin", "penguinharness", "skills", "agent-memory", "history" ]
+categories = ["software-development"]
+owners = ["ussumer"]
+integrity = "sha512-WPanb18VELTGcXNtVloLzgnX/6yx/R/0K/byN+q2UQhXLM+ZqbKHa9Dbxk72aFypFg53nUupbrqwHlblw5tZSQ=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/ussumer/obelisk-plugin/releases/download/v0.3.2/penguin-harness-obelisk-0.3.2.tgz"

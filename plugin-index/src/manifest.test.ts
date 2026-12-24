@@ -285,3 +285,40 @@ describe("the reviewed Transport Ship release", () => {
     ]);
   });
 });
+
+describe("the reviewed Bazhu Arcade releases", () => {
+  const file = "index/@penguinharness/ba/zh/bazhu-cloud-voyage/0.1.0-rc.3/manifest.toml";
+  const source = readFileSync(new URL("../../" + file, import.meta.url), "utf8");
+  const notice = "SEE LICENSE IN NOTICE.md";
+
+  it("keeps the package notice and the original author's credit", () => {
+    const entry = parseManifest(source, file);
+    expect(entry.license).toBe(notice);
+    expect(entry.authors).toContainEqual(expect.stringContaining("白龙娘"));
+    expect(entry.description_zh).toContain("粑猪游戏厅");
+  });
+
+  it.each([
+    ["another package in the same namespace", "bazhu-cloud-voyage", "bazhu-other"],
+    ["another publisher", "@penguinharness", "@acme"],
+    ["another prerelease", "0.1.0-rc.3", "0.1.0-rc.4"],
+  ])("does not approve %s", (_, from, to) => {
+    expect(problemsOf(source.replaceAll(from, to), file.replaceAll(from, to))).toEqual([
+      expect.stringContaining("not in this index's allowed list"),
+    ]);
+  });
+
+  it.each([
+    ["different bytes", source.replace(/^integrity = .*$/m, `integrity = "${INTEGRITY}"`)],
+    ["another notice", source.replace("/NOTICE.md", "/LICENSE")],
+    ["the wrapper's license", source.replace(notice, "Apache-2.0")],
+    ["a moving branch", source.replace(/\/tree\/[0-9a-f]{40}\//, "/tree/main/")],
+    ["a different archive", source.replace("v2026.12.16", "nightly")],
+    ["a different channel", source.replace('kind = "github"', 'kind = "mirror"')],
+    ["an additional channel", source + '\n[[channels]]\nkind = "npm"\n'],
+  ])("rejects %s for an approved version", (_, changed) => {
+    expect(problemsOf(changed, file)).toEqual([
+      expect.stringContaining("must identify its reviewed release"),
+    ]);
+  });
+});

@@ -1,0 +1,19 @@
+name = "@penguinharness/design-styles"
+version = "0.1.0"
+description = "Install ten UI design style Skills onto any Agent of the Project from one gallery: tokens, typography, components, a reference card and an offline example page per style."
+authors = [ "Prism-Shadow <https://github.com/Prism-Shadow>" ]
+license = "Apache-2.0"
+repository = "https://github.com/Prism-Shadow/penguin-harness-apps"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-apps/tree/design-styles-v0.1.0/plugins/design-styles"
+title = "Design Style Library"
+title_zh = "设计风格库"
+description_zh = "十种界面设计风格 Skill 的图鉴：每种风格附参考卡片、设计令牌、字体与组件规范和一个可离线打开的示例页。选一个目标 Agent，一键把选中的风格装上去，或随时卸载。"
+keywords = [ "penguin-plugin", "workbench", "skills", "design-system", "ui-style" ]
+categories = [ "software-development" ]
+owners = [ "hiyouga" ]
+integrity = "sha512-01MY5r4xkXCoKyWRlfzKISKUsR8cbD/HTm+fUYKP9JlNscxALbHSoNR4/1qz+WC/eY13mFKmZOdNn/MiFqMT5Q=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-apps/releases/download/design-styles-v0.1.0/design-styles-0.1.0.tgz"
+

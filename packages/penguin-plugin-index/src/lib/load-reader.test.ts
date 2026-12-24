@@ -7,6 +7,9 @@
  * - A tarball whose bytes are not the registry's integrity is never run: that version fails to
  *   load, named, and the others still load.
  * - A version whose package has no reader export fails to load, named.
+ * - A release's files run as published, and the packages they import resolve to the checker's
+ *   own copies; one the checker does not carry fails that version, naming the package and the
+ *   file that imports it.
  * - A registry that cannot be read is a failure, not an empty list of readers.
  * - A reader in source loads from its file, with every module of its checkout it imports by the
  *   `.js` name its build emits, and the packages it imports from the checker's own dependencies.
@@ -30,19 +33,28 @@ const sha512 = (bytes: Uint8Array) =>
 const tarballUrl = (version: string) =>
   `https://registry.npmjs.org/@acme/core/-/core-${version}.tgz`;
 
-/** A published reader package as `npm pack` lays one out; its reader answers its own version. */
-async function readerTarball(version: string, exports: unknown): Promise<Buffer> {
+/**
+ * A published reader package as `npm pack` lays one out. By default its reader answers its own
+ * version; `files` (path under the package to contents) lays out a different build instead.
+ */
+async function readerTarball(
+  version: string,
+  exports: unknown,
+  files: Record<string, string> = {
+    "dist/plugin/index-document.js":
+      `export function parsePluginIndex(data, source, options) {\n` +
+      `  return { reader: ${JSON.stringify(version)}, data, source, options };\n}\n`,
+  },
+): Promise<Buffer> {
   const staging = fs.mkdtempSync(path.join(os.tmpdir(), "penguin-reader-pkg-"));
-  fs.mkdirSync(path.join(staging, "dist/plugin"), { recursive: true });
   fs.writeFileSync(
     path.join(staging, "package.json"),
     JSON.stringify({ name: PKG, version, type: "module", exports }),
   );
-  fs.writeFileSync(
-    path.join(staging, "dist/plugin/index-document.js"),
-    `export function parsePluginIndex(data, source, options) {\n` +
-      `  return { reader: ${JSON.stringify(version)}, data, source, options };\n}\n`,
-  );
+  for (const [name, text] of Object.entries(files)) {
+    fs.mkdirSync(path.dirname(path.join(staging, name)), { recursive: true });
+    fs.writeFileSync(path.join(staging, name), text);
+  }
   const bytes = await packArchive(await filesUnder(staging, "package"));
   fs.rmSync(staging, { recursive: true, force: true });
   return bytes;
@@ -140,6 +152,64 @@ describe("publishedReaders", () => {
         { label: "@acme/core@0.2.19", error: '@acme/core@0.2.19 has no "./plugin-index" export' },
       ],
     });
+  });
+
+  /** A reader built the way core builds one: its entry re-exports a chunk shared with the rest. */
+  const chunkedReader = (chunk: string) => ({
+    "dist/plugin/index-document.js": 'export { parsePluginIndex } from "../chunk-4F2K.js";\n',
+    "dist/chunk-4F2K.js": chunk,
+  });
+
+  it("runs a release whose reader imports a package, with the checker's copy of it", async () => {
+    const fetchImpl = registry({
+      "0.2.22": {
+        bytes: await readerTarball(
+          "0.2.22",
+          READER_EXPORTS,
+          chunkedReader(
+            'import semver from "semver";\n' +
+              "export function parsePluginIndex(data) {\n" +
+              '  return data.filter((row) => semver.satisfies(row.version, ">=0.2.19"));\n}\n',
+          ),
+        ),
+      },
+    });
+    const { readers, failures } = await publishedReaders(PKG, EXPORT, "0.2.19", workDir, {
+      fetchImpl,
+    });
+    expect(failures).toEqual([]);
+    expect(readers.map((reader) => reader.label)).toEqual(["@acme/core@0.2.22"]);
+    const rows = [{ version: "0.2.18" }, { version: "0.2.19" }, { version: "1.0.0" }];
+    expect(readers[0]!.parse(rows, "index.json")).toEqual([
+      { version: "0.2.19" },
+      { version: "1.0.0" },
+    ]);
+  });
+
+  it("names the package and the file when a release imports one the checker lacks", async () => {
+    const fetchImpl = registry({
+      "0.2.21": { bytes: await readerTarball("0.2.21", READER_EXPORTS) },
+      "0.2.22": {
+        bytes: await readerTarball(
+          "0.2.22",
+          READER_EXPORTS,
+          chunkedReader(
+            'import { rule } from "@acme/not-installed";\n' +
+              "export function parsePluginIndex(data) {\n  return { rule, data };\n}\n",
+          ),
+        ),
+      },
+    });
+    const { readers, failures } = await publishedReaders(PKG, EXPORT, "0.2.19", workDir, {
+      fetchImpl,
+    });
+    expect(readers.map((reader) => reader.label)).toEqual(["@acme/core@0.2.21"]);
+    expect(failures).toEqual([
+      {
+        label: "@acme/core@0.2.22",
+        error: expect.stringMatching(/@acme\/not-installed.*chunk-4F2K\.js/s),
+      },
+    ]);
   });
 
   it("fails, rather than finding no reader, when the registry cannot be read", async () => {

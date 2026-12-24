@@ -1,0 +1,19 @@
+name = "@penguinharness/pet-live2d-coopanion"
+version = "0.1.0"
+description = "The pet's Coopanion figure driver: draws the pet with a Coopanion figure pack loaded at run time from the installation, behind the pet plugin's figure contract."
+authors = [ "Prism-Shadow <https://github.com/Prism-Shadow>" ]
+license = "Apache-2.0"
+repository = "https://github.com/Prism-Shadow/penguin-harness-pet"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-pet/tree/v0.1.0/plugins/pet-live2d-coopanion"
+title = "Pet · Coopanion"
+title_zh = "宠物 · Coopanion"
+description_zh = "用 Coopanion 的形象包画宠物：运行时从本机安装的 Coopanion 加载，本插件不携带、不复制其任何代码或资源。"
+keywords = [ "penguin-plugin", "penguinharness", "pet", "coopanion", "figure-pack" ]
+categories = [ "entertainment" ]
+owners = [ "Myriad-Dreamin", "hiyouga" ]
+integrity = "sha512-q2FY2d0852KR55JbYtkuELJDW0CCG2J5DBlBlZ+9oYX/oVp1dXJWO2bNhXJNgcpiYjtYjmf8JKEaUyTZNuTLmw=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-pet/releases/download/v0.1.0/penguinharness-pet-live2d-coopanion-0.1.0.tgz"
+

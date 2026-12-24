@@ -1,0 +1,18 @@
+name = "@penguinharness/ema-persona-aoi-rei"
+version = "0.1.1"
+description = "Built-in EMA character card plugin: Aoi Rei (苍星怜), registered via UseEmaPlugin.personas contribution slot."
+authors = [ "Ema Fan Club" ]
+license = "Apache-2.0"
+repository = "https://github.com/EmaFanClub/EverMemoryArchive"
+title = "EMA Persona: Aoi Rei"
+title_zh = "EMA 角色卡：苍星怜"
+description_zh = "EMA 内置角色卡插件：苍星怜（aoi_rei），安装后自动注册到 EMA 工作台的角色卡目录中。"
+keywords = [ "penguin-plugin", "penguinharness", "ema", "ema-persona", "evermemoryarchive" ]
+categories = [ "entertainment", "learning-life" ]
+owners = [ "Myriad-Dreamin" ]
+integrity = "sha512-x9fd/6xDw6CJm7XPFcU5l63vAZ4KLxrQXzpT9d53UnICY+2SKEHWjSYLWmGD/pmiojyz/8KPa8+XnNUCGHSLBw=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/EmaFanClub/EverMemoryArchive/releases/download/v0.1.1/penguinharness-ema-persona-aoi-rei-0.1.1.tgz"
+

@@ -1,0 +1,18 @@
+name = "@penguinharness/pelican-post"
+version = "1.1.2"
+description = "Ride the original coastal 3D world as a pelican. Catch fish, change cameras and pedal from sunset into the night."
+authors = [ "Prism-Shadow <https://github.com/Prism-Shadow>" ]
+license = "Apache-2.0 AND ISC AND MIT"
+repository = "https://github.com/Prism-Shadow/penguin-harness-apps"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-apps/tree/v2026.12.16/plugins/pelican-post"
+title = "Pelican Bike · 3D Cycling"
+title_zh = "鹈鹕骑行 · 3D 海岸单车"
+description_zh = "在原版 3D 海岸公路上扮演鹈鹕骑行，抓鱼、切换镜头、展翅，从日落骑到星夜。"
+keywords = [ "penguin-plugin", "workbench", "game" ]
+categories = [ "entertainment" ]
+owners = [ "hiyouga" ]
+integrity = "sha512-EnDgUJcD/zrE8H3BGXXI+aw+wWBX0QjzddyOGyH75zGjqBolKls/rjagagnn5KWoZwv7rBiP3NHIp/+OtTSGqw=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-apps/releases/download/v2026.12.16/pelican-post-1.1.2.tgz"

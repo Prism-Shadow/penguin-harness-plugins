@@ -1,0 +1,18 @@
+name = "@penguinharness/bazhu-trackshift"
+version = "0.1.0-rc.3"
+description = "Race two-legged walkers across the roofs of moving freight trains in a rainy valley, with a replayable 18-second film. By 白龙娘 on 粑猪游戏厅, made with GPT-6.3 Astra. Runs offline. The original work has no stated license. See NOTICE.md."
+authors = ["Prism-Shadow <https://github.com/Prism-Shadow>", "白龙娘 <https://play.gros-michel.com/games/99f206cb44ed5b75/details/>"]
+license = "SEE LICENSE IN NOTICE.md"
+repository = "https://github.com/Prism-Shadow/penguin-harness-apps/tree/b3c30f24bed388ad569b037065dcd672e48c4c05/plugins/bazhu-trackshift"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-apps/blob/b3c30f24bed388ad569b037065dcd672e48c4c05/plugins/bazhu-trackshift/NOTICE.md"
+title = "Trackshift · Mech Racing"
+title_zh = "越轨 · 机甲列车竞速"
+description_zh = "驾驶双足步行机在雨中山谷的货运列车车顶竞速，附可重播的 18 秒电影演示。白龙娘发布于粑猪游戏厅，由 GPT-6.3 Astra 生成，离线运行。原作未声明许可，详见包内 NOTICE.md。"
+keywords = ["penguin-plugin", "workbench", "game", "bazhu", "arcade"]
+categories = ["entertainment"]
+owners = ["hiyouga"]
+integrity = "sha512-PTTMadTTzH1Vs/7l18lVBNDpSnCeQpP2yVIc0sIwVolmdm+l4vADQp1iiX+TZpmpDoaSXG1W/bXy+0twzEmnXw=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-apps/releases/download/v2026.12.16/bazhu-trackshift-0.1.0-rc.3.tgz"

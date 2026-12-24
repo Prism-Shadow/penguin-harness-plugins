@@ -1,0 +1,19 @@
+name = "@penguinharness/penguin-hut"
+version = "0.1.0"
+description = "A little hut where a penguin keeps itself busy: an illustrated two-room home, a companion timer, notes, a journal, a card-matching game, keepsakes and a photo you can save."
+authors = [ "redhat111 <https://github.com/redhat111>" ]
+license = "Apache-2.0"
+repository = "https://github.com/Prism-Shadow/penguin-harness-apps"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-apps/tree/penguin-hut-v0.1.0/plugins/penguin-hut"
+title = "Penguin Hut · Virtual Pet"
+title_zh = "企鹅小屋 · 陪伴宠物"
+description_zh = "插画风格的卧室与客厅，住着一只自己过日子的小企鹅：陪伴计时、小纸条、手账、翻牌小游戏、纪念卡与合照，只有聊天才调用模型。"
+keywords = [ "penguin-plugin", "penguinharness", "workbench", "life-simulation", "companion" ]
+categories = [ "entertainment" ]
+owners = [ "Chloe-nly", "hiyouga" ]
+integrity = "sha512-oPi75h5zNWfBA97f0/GUmKpKKoozkmacGRvnehh1Yc/pyH26FYMuDDGk7Gz8xFsj3SUuMO8RjvvTU1wsgYY+Uw=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-apps/releases/download/penguin-hut-v0.1.0/penguin-hut-0.1.0.tgz"
+

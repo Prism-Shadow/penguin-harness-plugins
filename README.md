@@ -9,15 +9,15 @@ pull request; CI verifies every submission and publishes static index artifacts 
 
 ## Public Endpoints
 
-| Surface                         | URL                                                                                            | Purpose                                                                                                         |
-| ------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| **Overview**                    | <https://plugins.penguin.ooo/>                                                                 | Live objective summary (`/index/v1/index.json` size, entries, per-package `.tgz` size, ratio, and update time). |
-| **Canonical Index (`v1`)**      | <https://plugins.penguin.ooo/index/v1/index.json>                                              | Production plugin index (`v1`, active default).                                                                 |
-| **Display Assets**              | `https://plugins.penguin.ooo/assets/<name>/<version>/{icon.svg,README.md}`                     | Verified `icon.svg` and `README.md` extracted solely from SHA-512-verified tarballs.                            |
-| **Blob Server (`v1`)**          | `https://plugins.penguin.ooo/blob/v1/sha512:<safeBase64>`                                      | Single canonical content-addressed blob endpoint (`Accept-Ranges: bytes`, no `.tgz` alias).                     |
-| **Health & Readiness**          | <https://plugins.penguin.ooo/healthz>                                                          | JSON service health, index freshness, and hot-cache telemetry (`/readyz` for readiness probes).                 |
-| **GitHub Pages (Static `v1`)**  | <https://prism-shadow.github.io/penguin-harness-plugins/index/v1/index.json>                   | Pure-static `v1` mirror demonstrating zero-backend self-hosting.                                                |
-| **GitHub Releases (`nightly`)** | <https://github.com/Prism-Shadow/penguin-harness-plugins/releases/download/nightly/index.json> | Authoritative release-asset index refreshed on a fixed schedule.                                                |
+| Surface                         | URL                                                                                            | Purpose                                                                                                                                     |
+| ------------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Overview**                    | <https://plugins.penguin.ooo/>                                                                 | Live objective summary (`/index/v1/index.json` size, entries, per-package `.tgz` size, ratio, and update time).                             |
+| **Canonical Index (`v1`)**      | <https://plugins.penguin.ooo/index/v1/index.json>                                              | Production plugin index (`v1`, active default).                                                                                             |
+| **Display Assets**              | `https://plugins.penguin.ooo/assets/<name>/<version>/{icon.svg,README.md,color-icon.svg}`      | Verified `icon.svg`, `README.md`, and `color-icon.svg` (full-colour icon, at most 256 KiB) extracted solely from SHA-512-verified tarballs. |
+| **Blob Server (`v1`)**          | `https://plugins.penguin.ooo/blob/v1/sha512:<safeBase64>`                                      | Single canonical content-addressed blob endpoint (`Accept-Ranges: bytes`, no `.tgz` alias).                                                 |
+| **Health & Readiness**          | <https://plugins.penguin.ooo/healthz>                                                          | JSON service health, index freshness, and hot-cache telemetry (`/readyz` for readiness probes).                                             |
+| **GitHub Pages (Static `v1`)**  | <https://prism-shadow.github.io/penguin-harness-plugins/index/v1/index.json>                   | Pure-static `v1` mirror demonstrating zero-backend self-hosting.                                                                            |
+| **GitHub Releases (`nightly`)** | <https://github.com/Prism-Shadow/penguin-harness-plugins/releases/download/nightly/index.json> | Authoritative release-asset index refreshed on a fixed schedule.                                                                            |
 
 > **Protocol status:** `v1` (`/index/v1/index.json`) is the active production contract.
 > Prototype sparse `v2` endpoints (`/index/v2/catalog.json`, `/index/v2/pkg/<name>.json`,
@@ -123,6 +123,15 @@ Client guidelines:
 - Ignore unknown optional fields; new optional fields are additive and non-breaking.
 - Verify downloaded tarball bytes against `integrity` (SHA-512) before unpacking; reject on
   mismatch.
+- An entry whose package ships a full-colour icon (`color-icon.svg` at the package root, at
+  most 256 KiB) carries `colorIcon`, the URL it is served at, and `colorIconIntegrity`, the
+  `sha512-<base64>` of exactly those bytes; verify the bytes against it before drawing them. A
+  package without one carries neither field.
+- An entry whose package ships a mark (`icon.svg` at the package root) carries `icon`, the URL
+  it is served at, and `iconIntegrity`, the `sha512-<base64>` of exactly those bytes; verify the
+  bytes against it before drawing them. `iconTint: true` says the mark paints with
+  `currentColor` alone (every paint it names is `currentColor` or `none`), so a client tints it
+  rather than drawing it as a finished picture; the field is absent otherwise.
 
 ## Self-Hosting a Registry Mirror
 

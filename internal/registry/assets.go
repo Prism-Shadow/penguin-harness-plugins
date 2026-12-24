@@ -2,6 +2,7 @@ package registry
 
 import (
 	"archive/tar"
+	"bytes"
 	"compress/gzip"
 	"crypto/sha256"
 	"encoding/base64"
@@ -17,14 +18,21 @@ import (
 )
 
 const (
-	assetIconFile   = "icon.svg"
-	assetReadmeFile = "README.md"
-	assetMarkerFile = ".extracted"
+	assetIconFile      = "icon.svg"
+	assetReadmeFile    = "README.md"
+	assetColorIconFile = "color-icon.svg"
+	assetMarkerFile    = ".extracted"
 
-	maxIconAssetBytes   = 512 * 1024      // 512 KiB
-	maxReadmeAssetBytes = 2 * 1024 * 1024 // 2 MiB
-	maxColdAssetTgzSize = 64 * 1024 * 1024
+	maxIconAssetBytes      = 512 * 1024      // 512 KiB
+	maxReadmeAssetBytes    = 2 * 1024 * 1024 // 2 MiB
+	maxColorIconAssetBytes = 256 * 1024      // 256 KiB, the index builder's cap for the same file
+	maxColdAssetTgzSize    = 64 * 1024 * 1024
 )
+
+// assetMarkerContent names the files an extraction looks for. A marker naming another set does
+// not count as extracted: one written before color-icon.svg was extracted (it reads "ok") makes
+// the next request or sync extract that tarball again, so the new file reaches it.
+var assetMarkerContent = []byte(assetIconFile + "\n" + assetReadmeFile + "\n" + assetColorIconFile + "\n")
 
 // AssetDir returns the 2-level hex-sharded on-disk directory (<assetsDir>/<b0>/<b1>/<key>)
 // for display assets extracted from an integrity-verified tarball.
@@ -39,9 +47,12 @@ func AssetDir(assetsDir, key string) (string, error) {
 	return filepath.Join(assetsDir, hex.EncodeToString(prefix[:1]), hex.EncodeToString(prefix[1:2]), key), nil
 }
 
-// AssetFilePath returns the filesystem path for an allowlisted asset file ("icon.svg" or "README.md").
+// AssetFilePath returns the filesystem path for an allowlisted asset file ("icon.svg", "README.md"
+// or "color-icon.svg").
 func AssetFilePath(assetsDir, key, filename string) (string, error) {
-	if filename != assetIconFile && filename != assetReadmeFile {
+	switch filename {
+	case assetIconFile, assetReadmeFile, assetColorIconFile:
+	default:
 		return "", fmt.Errorf("unsupported asset filename %q", filename)
 	}
 	dir, err := AssetDir(assetsDir, key)
@@ -51,18 +62,19 @@ func AssetFilePath(assetsDir, key, filename string) (string, error) {
 	return filepath.Join(dir, filename), nil
 }
 
-// IsAssetsExtracted reports whether assets have already been extracted for a verified blob key.
+// IsAssetsExtracted reports whether assets have already been extracted for a verified blob key
+// by an extraction that looked for every file extracted now (see assetMarkerContent).
 func IsAssetsExtracted(assetsDir, key string) bool {
 	dir, err := AssetDir(assetsDir, key)
 	if err != nil {
 		return false
 	}
-	st, err := os.Stat(filepath.Join(dir, assetMarkerFile))
-	return err == nil && st.Mode().IsRegular()
+	marker, err := os.ReadFile(filepath.Join(dir, assetMarkerFile))
+	return err == nil && bytes.Equal(marker, assetMarkerContent)
 }
 
 // ExtractVerifiedTarballAssets reads an already SHA-512-verified .tgz file and atomically
-// extracts package-root icon.svg and README.md into <assetsDir>/<b0>/<b1>/<key>/.
+// extracts package-root icon.svg, README.md and color-icon.svg into <assetsDir>/<b0>/<b1>/<key>/.
 func ExtractVerifiedTarballAssets(tgzPath, assetsDir, key string) error {
 	if assetsDir == "" {
 		return nil
@@ -110,6 +122,9 @@ func ExtractVerifiedTarballAssets(tgzPath, assetsDir, key string) error {
 		case "package/" + assetReadmeFile:
 			targetName = assetReadmeFile
 			maxBytes = maxReadmeAssetBytes
+		case "package/" + assetColorIconFile:
+			targetName = assetColorIconFile
+			maxBytes = maxColorIconAssetBytes
 		default:
 			continue
 		}
@@ -130,12 +145,12 @@ func ExtractVerifiedTarballAssets(tgzPath, assetsDir, key string) error {
 			return err
 		}
 		found[targetName] = true
-		if found[assetIconFile] && found[assetReadmeFile] {
+		if found[assetIconFile] && found[assetReadmeFile] && found[assetColorIconFile] {
 			break
 		}
 	}
 
-	return writeAtomicFile(filepath.Join(destDir, assetMarkerFile), []byte("ok\n"), 0o644)
+	return writeAtomicFile(filepath.Join(destDir, assetMarkerFile), assetMarkerContent, 0o644)
 }
 
 // EnsureAssetsFromHotBlob extracts display assets from an existing hot blob if not yet extracted.

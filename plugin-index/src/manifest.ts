@@ -27,6 +27,7 @@ import {
   parseEntryPath,
 } from "./entry.js";
 import { checkLicense } from "./license.js";
+import { reviewedRelease } from "./reviewed-releases.js";
 import {
   CATEGORIES,
   CHANNEL_NAME,
@@ -394,25 +395,19 @@ export function parseManifest(source: string, file: string): Manifest {
   }
 
   if (license !== null) {
-    // This release is reviewed by its exact source, notice and content. All other
-    // entries continue to use the registry's SPDX policy.
-    if (name === "@penguinharness/harbor-pulse" && version === "1.4.0") {
-      const upstream = "https://github.com/Prism-Shadow/penguin-harness-apps";
-      const source = "3d0ada9e67abf495ea3c47ea2835c0644d671444";
-      const archive = upstream + "/releases/download/v2026.11.23-rc.5/harbor-pulse-1.4.0.tgz";
+    const reviewed = name && version ? reviewedRelease(name, version) : undefined;
+    if (reviewed) {
       if (
-        license !== "SEE LICENSE IN THIRD-PARTY-NOTICES.txt" ||
-        repository !== upstream + "/tree/" + source + "/plugins/harbor-pulse" ||
-        raw.homepage !==
-          upstream + "/blob/" + source + "/plugins/harbor-pulse/THIRD-PARTY-NOTICES.txt" ||
-        integrity !==
-          "sha512-8OJACnTm3QverTgT4NNbrEw4D760/C6SBhsD61Fr4Z5lNxthl0LqZ4aq2BuU8k4wEI8NDgcCexH5ScvEHgYSGA==" ||
+        license !== reviewed.license ||
+        repository !== reviewed.repository ||
+        raw.homepage !== reviewed.homepage ||
+        integrity !== reviewed.integrity ||
         channels.length !== 1 ||
         channels[0]?.kind !== "github" ||
-        channels[0]?.url !== archive
+        channels[0]?.url !== reviewed.archive
       )
         problems.push(
-          "Transport Ship 1.4.0 must identify its reviewed release, digest, source and third-party notice (see docs/licensing.md)",
+          `${name}@${version} must identify its reviewed release, digest, source and third-party notice (see docs/licensing.md)`,
         );
     } else {
       const problem = checkLicense(license);

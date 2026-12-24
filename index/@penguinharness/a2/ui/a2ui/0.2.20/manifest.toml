@@ -1,0 +1,19 @@
+name = "@penguinharness/a2ui"
+version = "0.2.20"
+description = "Rich reply blocks: choices, forms, steps, callouts, Mermaid diagrams, charts and small widgets, written as fenced blocks in a Markdown reply and shown as plain text outside the Web App. Comes with writing rules and a checker script."
+authors = [ "Prism-Shadow <https://github.com/Prism-Shadow>" ]
+license = "Apache-2.0"
+repository = "https://github.com/Prism-Shadow/penguin-harness-apps"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-apps/tree/a2ui-v0.2.20/plugins/a2ui"
+title = "A2UI Interactive Answers"
+title_zh = "A2UI 交互式回答"
+description_zh = "回复里的富文本组件：选项、表单、分步操作、提示框、Mermaid 图、统计图与小组件，以围栏代码块写在 Markdown 回复里，Web App 之外显示为纯文本。附带写作规则与检查脚本。"
+keywords = [ "penguin-plugin", "penguinharness", "skills" ]
+categories = [ "office-productivity" ]
+owners = [ "hiyouga" ]
+integrity = "sha512-O9H2qqCfm6FhOKFOKPKqvCRoKZpON0IsXjhiKXoh3j+9IWgfHXL05/kDFqj5/jE1XLBDo900EZLkSx/JKMZABg=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-apps/releases/download/a2ui-v0.2.20/a2ui-0.2.20.tgz"
+

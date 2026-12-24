@@ -1,0 +1,13 @@
+name = "@prismshadow/penguin-runtime-node-linux-x64"
+version = "24.18.0"
+description = "Node.js linux-x64 runtime plugin for PenguinHarness."
+authors = [ "Prism-Shadow <https://github.com/Prism-Shadow>" ]
+license = "Apache-2.0"
+repository = "https://github.com/Prism-Shadow/penguin-harness"
+categories = ["utilities"]
+owners = ["Myriad-Dreamin"]
+integrity = "sha512-j5CVpRUMhJqp6npirBC22rSvWh9OpC9KyYPxkFvY9O6O4NR4eX8SGW9cL2OJTyqo+D1DZYrB9QgJEJcOkhD1mg=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness/releases/download/plugins/runtime-node/24.18.0/prismshadow-penguin-runtime-node-linux-x64-24.18.0.tgz"

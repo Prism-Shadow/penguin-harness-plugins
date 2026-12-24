@@ -1,0 +1,19 @@
+name = "@penguinharness/latex-desk"
+version = "0.1.4"
+description = "A LaTeX paper workbench: import an Overleaf project, compile it to PDF beside the source, and edit it with an Agent that proposes review comments and diffs."
+authors = [ "Prism-Shadow <https://github.com/Prism-Shadow>" ]
+license = "Apache-2.0"
+repository = "https://github.com/Prism-Shadow/penguin-harness-apps"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-apps/tree/latex-desk-v0.1.4/plugins/latex-desk"
+title = "LaTeX Paper Desk"
+title_zh = "论文写作台"
+description_zh = "LaTeX 论文写作台：导入 Overleaf 工程，在源码旁编译出 PDF，并与 Agent 一起修改：它给出审阅意见与改动。"
+keywords = [ "penguin-plugin", "workbench", "latex", "paper", "writing" ]
+categories = [ "office-productivity" ]
+owners = [ "hiyouga" ]
+integrity = "sha512-YDQDAujJvR7mEJtstLvEy9JaOLSBeyX7S9rA4t7iVG0EWrr7zX0T5G+8aVm8OOq+VPtcu6iTM7SVBqOTsS7OCw=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-apps/releases/download/latex-desk-v0.1.4/latex-desk-0.1.4.tgz"
+
