@@ -71,9 +71,25 @@ syncing the harness's copy is pending on the harness side.
 
 ## Verifying a change before pushing
 
-This repository has no local build/test machine: run `pnpm install --frozen-lockfile`,
-`typecheck`, `test`, `format:check`, `validate`, `check-npm`, `build` and `check-harness`
-on the remote box. Code reaches it by `git bundle` — and bundle the branch you actually pushed
-(`refs/remotes/origin/<branch>` after a `git fetch origin`), not a stale
-`refs/remotes/origin/main`, or the remote verifies the wrong commit and reports green
-for code that fails CI.
+Run the checks in your own checkout; they need Node 24 or newer, pnpm and the network, and no
+account or key. After `pnpm install --frozen-lockfile`:
+
+- For an entry: `pnpm validate` and `pnpm check-npm`.
+- For the tooling or the docs also `pnpm typecheck`, `pnpm test`, `pnpm format:check`, then
+  `pnpm build` and, on its output, `pnpm check-harness`. `build` downloads every listed package,
+  which takes minutes. A change in `cmd/` or `internal/` needs `go vet ./...` and
+  `go test -race ./...` instead.
+
+`validate` and `check-npm` judge what differs from `origin/main`. In a fork that is the fork's own
+`main`, and an old one makes other people's entries look like yours. Measure against this
+repository instead:
+
+```sh
+git fetch https://github.com/Prism-Shadow/penguin-harness-plugins main:refs/remotes/upstream/main
+BASE_REF=upstream/main pnpm validate
+BASE_REF=upstream/main pnpm check-npm
+```
+
+Two failures come from the machine and not from the change: `fetch failed` behind a proxy (set
+`NODE_USE_ENV_PROXY=1` beside `https_proxy`), and `archive.test.ts` in a container without a locale
+(set `LANG=C.UTF-8`).
