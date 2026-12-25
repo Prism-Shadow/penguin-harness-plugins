@@ -276,6 +276,105 @@ describe("checkChannels", () => {
       [],
     );
   });
+
+  it("streams tarballs over 64 MiB and rejects hash mismatches before running npm", async () => {
+    const chunk = new Uint8Array(1024 * 1024).fill(0x61);
+    const tail = new Uint8Array(1024).fill(0x62);
+    const fullChunks = 64;
+    const totalBytes = fullChunks * chunk.byteLength + tail.byteLength;
+    const hasher = createHash("sha512");
+    for (let i = 0; i < fullChunks; i += 1) hasher.update(chunk);
+    hasher.update(tail);
+    const expectedIntegrity = `sha512-${hasher.digest("base64")}`;
+
+    const streamOver64MiB = (async () => {
+      let sent = 0;
+      return new Response(
+        new ReadableStream<Uint8Array>({
+          pull(controller) {
+            if (sent < fullChunks) {
+              sent += 1;
+              controller.enqueue(chunk);
+            } else if (sent === fullChunks) {
+              sent += 1;
+              controller.enqueue(tail);
+            } else {
+              controller.close();
+            }
+          },
+        }),
+        { status: 200 },
+      );
+    }) as typeof fetch;
+
+    let installedSize = 0;
+    const okManifest = {
+      ...MANIFEST,
+      integrity: expectedIntegrity,
+      channels: [{ kind: "github", url: CHANNEL_URL }],
+    };
+    const okNpm: NpmRunner = async (_args, cwd) => {
+      installedSize = fs.statSync(path.join(cwd, "package.tgz")).size;
+      write(cwd, GOOD);
+    };
+    expect(await checkChannels(okManifest, { fetchImpl: streamOver64MiB, npm: okNpm })).toEqual([]);
+    expect(installedSize).toBe(totalBytes);
+
+    let npmCalled = 0;
+    const badManifest = {
+      ...MANIFEST,
+      integrity: `sha512-${createHash("sha512").update("wrong").digest("base64")}`,
+      channels: [{ kind: "github", url: CHANNEL_URL }],
+    };
+    const badProblems = await checkChannels(badManifest, {
+      fetchImpl: streamOver64MiB,
+      npm: async () => {
+        npmCalled += 1;
+      },
+    });
+    expect(badProblems).toEqual([expect.stringContaining("the tarball's hash is")]);
+    expect(npmCalled).toBe(0);
+  });
+
+  it("aborts a stalled URL download when its deadline expires before running npm", async () => {
+    const stalledFetch = (async () =>
+      new Response(
+        new ReadableStream<Uint8Array>({
+          start(controller) {
+            controller.enqueue(new Uint8Array([1, 2, 3]));
+          },
+        }),
+        { status: 200 },
+      )) as typeof fetch;
+
+    let npmCalled = 0;
+    const manifest = { ...MANIFEST, channels: [{ kind: "github", url: CHANNEL_URL }] };
+    const problems = await checkChannels(manifest, {
+      fetchImpl: stalledFetch,
+      timeoutMs: 25,
+      npm: async () => {
+        npmCalled += 1;
+      },
+    });
+    expect(problems).toEqual([expect.stringMatching(/timeout|timed out/i)]);
+    expect(npmCalled).toBe(0);
+  });
+
+  it("aborts a URL download when the caller signal cancels before running npm", async () => {
+    let npmCalled = 0;
+    const ac = new AbortController();
+    ac.abort(new Error("caller cancelled"));
+    const manifest = { ...MANIFEST, channels: [{ kind: "github", url: CHANNEL_URL }] };
+    const problems = await checkChannels(manifest, {
+      fetchImpl: serving(Buffer.from("unused")),
+      signal: ac.signal,
+      npm: async () => {
+        npmCalled += 1;
+      },
+    });
+    expect(problems).toEqual([expect.stringContaining("caller cancelled")]);
+    expect(npmCalled).toBe(0);
+  });
 });
 
 describe("checkChannels official Node-only Linux x64 runtime", () => {

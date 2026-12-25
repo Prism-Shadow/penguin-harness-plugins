@@ -28,9 +28,7 @@ Lightweight Go binary implementing the PRFC-0006 Index Server (`/index/v1/index.
   request cancellation). The router hashes every streamed cold response incrementally and
   holds back the final byte until exact `Content-Length` and SHA-512 match the active
   index entry, aborting 1 byte short on mismatch so a tampered origin can never produce a
-  complete `200 OK`. _(Note: the Go router itself has no 64 MiB limit; listing >64 MiB
-  artifacts in the repository's separate TypeScript nightly index builder is tracked
-  independently.)_
+  complete `200 OK`.
 - **Adaptive bandwidth policy (`golang.org/x/time/rate`):**
   - **Idle / solo large downloads:** `rate.Inf` (**unlimited**, full line speed).
   - **Active hot GET progress:** Only when a `200`/`206` hot GET write succeeds with

@@ -81,7 +81,7 @@ url = "https://github.com/acme/widgets/releases/download/v1.2.3/widgets-1.2.3.tg
 
 Kinds and URLs must not repeat, and there is at most one `npm` channel. An entry with an
 `npm` channel carries a `package-lock.json` and is checked against the registry —
-metadata agreement, then install-from-lock with a size check — while each URL channel is
+metadata agreement, then install-from-lock — while each URL channel is
 checked by fetching its tarball, hashing it against `integrity`, installing it (scripts
 disabled) and running the same static probe on it. An entry need not have an `npm`
 channel at all; it must have some channel, because an installable-from-nowhere entry is
@@ -153,8 +153,8 @@ place of a yank, only a name's owners may add entries under it, and only an entr
 owners may edit it.
 
 **Against npm** (`pnpm check-npm`): the version exists and is not deprecated; license,
-description and repository match the published package; installing the lock yields a
-package of at most 64 MiB. A JavaScript plugin must expose an ESM entry. A resource-only package (no `main`, no root `exports` entry — `exports` may still map subpaths such as `./format` — and no root `index.js`) can instead declare Skills, a hook package or workbenches in its
+description and repository match the published package; the locked dependencies must install successfully.
+Package size does not determine listing eligibility. A JavaScript plugin must expose an ESM entry. A resource-only package (no `main`, no root `exports` entry — `exports` may still map subpaths such as `./format` — and no root `index.js`) can instead declare Skills, a hook package or workbenches in its
 generated `ifaces.json`. The check follows registered modules to verify their declared
 Skill files, hook command files, workbench manifests, TypeScript entry points, and local iframe pages.
 A hook package declares a dated version and at least one package-local command at a host-supported

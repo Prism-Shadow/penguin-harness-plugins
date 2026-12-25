@@ -24,6 +24,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { createHash } from "node:crypto";
+import { gzipSync } from "node:zlib";
 import { filesUnder, packArchive, type Manifest } from "@prismshadow/penguin-plugin-index";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { PAGES_BASE_URL, collectAssets, publishAssets } from "./assets.js";
@@ -69,6 +70,49 @@ const sha512 = (bytes: Uint8Array) =>
 
 /** An SVG document of exactly `bytes` bytes. */
 const svgOfSize = (bytes: number) => `<svg>${" ".repeat(bytes - "<svg></svg>".length)}</svg>`;
+
+interface RawTarEntry {
+  name: string;
+  content?: string | Buffer;
+  typeflag?: string;
+  linkname?: string;
+}
+
+/** Builds a minimal gzipped ustar archive with arbitrary paths and entry types. */
+function rawTarball(entries: RawTarEntry[]): Buffer {
+  const blocks: Buffer[] = [];
+  for (const entry of entries) {
+    const data =
+      entry.content === undefined
+        ? Buffer.alloc(0)
+        : Buffer.isBuffer(entry.content)
+          ? entry.content
+          : Buffer.from(entry.content, "utf8");
+    const header = Buffer.alloc(512);
+    header.write(entry.name, 0, 100, "utf8");
+    header.write("0000644\0", 100, 8, "ascii");
+    header.write("0000000\0", 108, 8, "ascii");
+    header.write("0000000\0", 116, 8, "ascii");
+    header.write(`${data.length.toString(8).padStart(11, "0")}\0`, 124, 12, "ascii");
+    header.write("00000000000\0", 136, 12, "ascii");
+    header.fill(0x20, 148, 156);
+    header.write(entry.typeflag ?? "0", 156, 1, "ascii");
+    if (entry.linkname !== undefined) header.write(entry.linkname, 157, 100, "utf8");
+    header.write("ustar\0", 257, 6, "ascii");
+    header.write("00", 263, 2, "ascii");
+    let sum = 0;
+    for (let i = 0; i < 512; i += 1) sum += header[i] ?? 0;
+    header.write(`${sum.toString(8).padStart(6, "0")}\0 `, 148, 8, "ascii");
+    blocks.push(header);
+    if (data.length > 0) {
+      blocks.push(data);
+      const rem = data.length % 512;
+      if (rem !== 0) blocks.push(Buffer.alloc(512 - rem));
+    }
+  }
+  blocks.push(Buffer.alloc(1024));
+  return gzipSync(Buffer.concat(blocks));
+}
 
 const COLOR_ICON = `<svg xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" fill="#f4a"/></svg>`;
 
@@ -276,7 +320,103 @@ describe("collectAssets", () => {
       expect(calls).toHaveLength(1);
     });
   });
+
+  it("drops icon.svg over 512 KiB and README.md over 2 MiB while keeping bounded assets", async () => {
+    const bytes = await tarballOf({
+      "icon.svg": svgOfSize(512 * 1024 + 1),
+      "README.md": "a".repeat(2 * 1024 * 1024 + 1),
+      "color-icon.svg": COLOR_ICON,
+    });
+    const assets = await collectAssets({ ...MANIFEST, integrity: sha512(bytes) }, cache, {
+      fetchImpl: serving(bytes).fetch,
+    });
+    expect(assets).toEqual({
+      colorIcon: `${PAGES_BASE_URL}/assets/@acme/widgets/1.2.3/color-icon.svg`,
+      colorIconIntegrity: sha512(Buffer.from(COLOR_ICON)),
+    });
+    expect(fs.existsSync(path.join(cache, "@acme/widgets/1.2.3/icon.svg"))).toBe(false);
+    expect(fs.existsSync(path.join(cache, "@acme/widgets/1.2.3/README.md"))).toBe(false);
+  });
+
+  it("extracts ./package assets without writing unrelated tarball entries to the cache", async () => {
+    const bytes = rawTarball([
+      { name: "package/bin/large.bin", content: Buffer.alloc(1024 * 1024, 0x58) },
+      { name: "./package/icon.svg", content: "<svg></svg>" },
+    ]);
+    const assets = await collectAssets({ ...MANIFEST, integrity: sha512(bytes) }, cache, {
+      fetchImpl: serving(bytes).fetch,
+    });
+    expect(assets).toEqual({
+      icon: `${PAGES_BASE_URL}/assets/@acme/widgets/1.2.3/icon.svg`,
+      iconIntegrity: sha512(Buffer.from("<svg></svg>")),
+    });
+    expect(fs.readdirSync(path.join(cache, "@acme/widgets/1.2.3")).sort()).toEqual([
+      ".extracted",
+      "icon.svg",
+    ]);
+  });
+
+  it("ignores traversal paths, symlinks, hardlinks, and linked package roots", async () => {
+    const unsafeEntries = rawTarball([
+      { name: "../package/icon.svg", content: "<svg>escape</svg>" },
+      { name: "/package/icon.svg", content: "<svg>abs</svg>" },
+      { name: "package/sub/../icon.svg", content: "<svg>dotdot</svg>" },
+      { name: "package/README.md", typeflag: "2", linkname: "/etc/passwd" },
+      { name: "package/color-icon.svg", typeflag: "1", linkname: "package/other.svg" },
+    ]);
+    expect(
+      await collectAssets(
+        { ...MANIFEST, version: "1.2.3", integrity: sha512(unsafeEntries) },
+        cache,
+        { fetchImpl: serving(unsafeEntries).fetch },
+      ),
+    ).toEqual({});
+
+    const linkedRoot = rawTarball([
+      { name: "package", typeflag: "2", linkname: "/tmp" },
+      { name: "package/icon.svg", content: "<svg></svg>" },
+    ]);
+    expect(
+      await collectAssets({ ...MANIFEST, version: "1.2.4", integrity: sha512(linkedRoot) }, cache, {
+        fetchImpl: serving(linkedRoot).fetch,
+      }),
+    ).toEqual({});
+  });
+
+  it("invalidates pre-cap extraction markers and clears stale oversized files and past extras", async () => {
+    const dir = path.join(cache, "@acme/widgets/1.2.3");
+    seed(dir, {
+      ".extracted": "icon.svg\nREADME.md\ncolor-icon.svg\n",
+      ".markers": "legacy",
+      "extra.txt": "stale",
+      "icon.svg": svgOfSize(512 * 1024 + 1),
+      "README.md": "a".repeat(2 * 1024 * 1024 + 1),
+    });
+
+    const bytes = await tarballOf({
+      "icon.svg": svgOfSize(512 * 1024 + 1),
+      "color-icon.svg": COLOR_ICON,
+    });
+    const manifest = { ...MANIFEST, integrity: sha512(bytes) };
+    const { fetch, calls } = serving(bytes);
+    const assets = await collectAssets(manifest, cache, { fetchImpl: fetch });
+    expect(calls).toHaveLength(1);
+    expect(assets).toEqual({
+      colorIcon: `${PAGES_BASE_URL}/assets/@acme/widgets/1.2.3/color-icon.svg`,
+      colorIconIntegrity: sha512(Buffer.from(COLOR_ICON)),
+    });
+    expect(fs.readdirSync(dir).sort()).toEqual([".extracted", "color-icon.svg"]);
+    expect(await collectAssets(manifest, cache, { fetchImpl: fetch })).toEqual(assets);
+    expect(calls).toHaveLength(1);
+  });
 });
+
+function seed(dir: string, files: Record<string, string>): void {
+  fs.mkdirSync(dir, { recursive: true });
+  for (const [name, content] of Object.entries(files)) {
+    fs.writeFileSync(path.join(dir, name), content);
+  }
+}
 
 describe("publishAssets", () => {
   let cache: string;
@@ -290,21 +430,37 @@ describe("publishAssets", () => {
     fs.rmSync(out, { recursive: true, force: true });
   });
 
-  it("publishes exactly the package's extracted files, nothing of the cache's own", async () => {
-    const bytes = await tarballOf({
+  it("publishes only bounded regular wanted files and skips markers, extras, symlinks, and oversized leftovers", async () => {
+    const scopedDir = path.join(cache, "@acme/widgets/1.2.3");
+    seed(scopedDir, {
       "icon.svg": "<svg></svg>",
       "README.md": "# Widgets",
       "color-icon.svg": COLOR_ICON,
-      "package.json": '{"name":"@acme/widgets"}',
+      ".extracted": "marker",
+      ".markers": "legacy",
+      "extra.txt": "stale",
     });
-    await collectAssets({ ...MANIFEST, integrity: sha512(bytes) }, cache, {
-      fetchImpl: serving(bytes).fetch,
+    seed(path.join(cache, "widgets/1.0.0"), {
+      "icon.svg": "<svg></svg>",
+      ".extracted": "old",
+      "package.json": "{}",
     });
+    const staleDir = path.join(cache, "@acme/widgets/1.2.4");
+    seed(staleDir, {
+      "icon.svg": svgOfSize(512 * 1024 + 1),
+      "README.md": "a".repeat(2 * 1024 * 1024 + 1),
+    });
+    if (process.platform !== "win32") {
+      fs.symlinkSync(path.join(scopedDir, "color-icon.svg"), path.join(staleDir, "color-icon.svg"));
+    }
+
     publishAssets(cache, path.join(out, "assets"));
     expect(fs.readdirSync(path.join(out, "assets/@acme/widgets/1.2.3")).sort()).toEqual([
       "README.md",
       "color-icon.svg",
       "icon.svg",
     ]);
+    expect(fs.readdirSync(path.join(out, "assets/widgets/1.0.0")).sort()).toEqual(["icon.svg"]);
+    expect(fs.existsSync(path.join(out, "assets/@acme/widgets/1.2.4"))).toBe(false);
   });
 });
