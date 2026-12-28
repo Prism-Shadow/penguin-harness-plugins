@@ -1,0 +1,17 @@
+name = "@penguinharness/use-ema"
+version = "0.2.0"
+description = "Penguin plugin & Multi-Companion Studio for EverMemoryArchive (EMA), with automatic post-install onboarding."
+authors = [ "Ema Fan Club" ]
+license = "Apache-2.0"
+repository = "https://github.com/EmaFanClub/EverMemoryArchive"
+title = "EverMemoryArchive (EMA)"
+title_zh = "EverMemoryArchive (EMA)"
+description_zh = "EverMemoryArchive (EMA) 多伴侣工作台插件：开箱引导创建与训练长期记忆伴侣，支持人格卡导入、对话、世界接入与双轨预算管理。"
+keywords = [ "penguin-plugin", "penguinharness", "ema", "evermemoryarchive" ]
+categories = [ "learning-life", "entertainment" ]
+owners = [ "Myriad-Dreamin" ]
+integrity = "sha512-nXR4vAtIXLEjR73LzAKYz29TJqvyp0BQ/DFKAHGvqm3F5uHhTEafgATjEYQiiS+mo3R8rODfcfKtdvtJqlhL5A=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/EmaFanClub/EverMemoryArchive/releases/download/v0.2.0/penguinharness-use-ema-0.2.0.tgz"
