@@ -1,0 +1,17 @@
+name = "@penguinharness/ema-world-room"
+version = "0.2.0"
+description = "Penguin Workbench for EMA rooms, with separate local scene and appearance packages."
+authors = [ "Ema Fan Club" ]
+license = "Apache-2.0"
+repository = "https://github.com/EmaFanClub/EverMemoryArchive"
+title = "EMA Rooms"
+title_zh = "EMA 房间"
+description_zh = "在 Penguin 中打开本地房间与外观文件，进入三维场景，与已创建的 EMA 伙伴交谈。"
+keywords = [ "penguin-plugin", "penguinharness", "ema", "ema-world", "penguin-workbench" ]
+categories = [ "entertainment", "learning-life" ]
+owners = [ "Myriad-Dreamin" ]
+integrity = "sha512-zaiQirD8fMNhIxv6vf01cPyfjR5th8y+9RXWLAW56/h2aQh7jD517Cj6KuWiDfj1XODlv+DyNKQjCxLoH6DAXg=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/EmaFanClub/EverMemoryArchive/releases/download/v0.2.0/penguinharness-ema-world-room-0.2.0.tgz"

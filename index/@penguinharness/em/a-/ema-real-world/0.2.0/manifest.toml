@@ -1,0 +1,17 @@
+name = "@penguinharness/ema-real-world"
+version = "0.2.0"
+description = "Optional read-only reality bridge for EMA worlds, with scoped requests and owner consent."
+authors = [ "Ema Fan Club" ]
+license = "Apache-2.0"
+repository = "https://github.com/EmaFanClub/EverMemoryArchive"
+title = "EMA Real World"
+title_zh = "EMA 现实世界"
+description_zh = "可选的只读环境桥接插件。经用户授权后，EMA 世界可按需读取时间、天气或室外温湿度。"
+keywords = [ "penguin-plugin", "penguinharness", "ema", "ema-world", "environment" ]
+categories = [ "utilities", "learning-life" ]
+owners = [ "Myriad-Dreamin" ]
+integrity = "sha512-biUsbY/yT/309evM8wTDmUq/ATBU7j4IQ/RIFQF1BjkX6SlEmDabPvRSnmbQ40fFcpCgjK8pKK9zQWaTqLS7Hw=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/EmaFanClub/EverMemoryArchive/releases/download/v0.2.0/penguinharness-ema-real-world-0.2.0.tgz"
