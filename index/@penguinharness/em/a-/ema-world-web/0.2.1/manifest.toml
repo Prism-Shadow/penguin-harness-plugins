@@ -1,0 +1,17 @@
+name = "@penguinharness/ema-world-web"
+version = "0.2.1"
+description = "Official Web Chatroom horizontal World plugin for EverMemoryArchive (EMA), registered via UseEmaPlugin.worlds for shared browser chatrooms and multi-companion web sessions."
+authors = [ "Ema Fan Club" ]
+license = "Apache-2.0"
+repository = "https://github.com/EmaFanClub/EverMemoryArchive"
+title = "EMA World: Web Room"
+title_zh = "EMA 世界插件：Web 聊天室"
+description_zh = "EverMemoryArchive (EMA) 官方 Web 聊天室世界插件，提供零外部依赖的本地共享网页聊天室与多伴侣房间。"
+keywords = [ "penguin-plugin", "penguinharness", "ema", "ema-world", "web" ]
+categories = [ "learning-life", "utilities" ]
+owners = [ "Myriad-Dreamin" ]
+integrity = "sha512-TPpyVuBhP8oQzNXKKm4VQ2q4hi57AdqcE949buOZbNTD67p+8sm4AaEJ2aXkKpyaD9je9DuAzXQ6ovCTD014Nw=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/EmaFanClub/EverMemoryArchive/releases/download/v0.2.1/penguinharness-ema-world-web-0.2.1.tgz"
