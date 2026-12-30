@@ -1,0 +1,17 @@
+name = "@penguinharness/ema-world-bilibili"
+version = "0.2.1"
+description = "Official Bilibili horizontal World plugin for EverMemoryArchive (EMA), registered via UseEmaPlugin.worlds with zero-dependency native CDP browser profile, QR login, live danmaku, comments, DMs, and multimodal video/audio sense."
+authors = [ "Ema Fan Club" ]
+license = "Apache-2.0"
+repository = "https://github.com/EmaFanClub/EverMemoryArchive"
+title = "EMA World: Bilibili"
+title_zh = "EMA 世界插件：Bilibili 哔哩哔哩"
+description_zh = "EverMemoryArchive (EMA) 官方 B 站世界插件，支持扫码登录与持久浏览器 Profile、刷推荐流、弹幕/评论/私信及受双轨预算管理的看视频与听歌能力。"
+keywords = [ "penguin-plugin", "penguinharness", "ema", "ema-world", "bilibili" ]
+categories = [ "entertainment", "learning-life" ]
+owners = [ "Myriad-Dreamin" ]
+integrity = "sha512-i5QIs3JoxIg/qYWaIiTYSCiELmnjjpPspkOQT5MfpKY2upaHA/9dOBJopRwJFCd8EbETLwZbJEIKrT/ytBWmXw=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/EmaFanClub/EverMemoryArchive/releases/download/v0.2.1/penguinharness-ema-world-bilibili-0.2.1.tgz"
