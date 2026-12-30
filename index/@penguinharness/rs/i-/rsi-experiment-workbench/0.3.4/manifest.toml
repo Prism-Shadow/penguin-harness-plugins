@@ -1,0 +1,18 @@
+name = "@penguinharness/rsi-experiment-workbench"
+version = "0.3.4"
+description = "Self-contained UEP Workbench plugin for PenguinHarness: bundles the local L3 RSI Server and L2 RSI Adapter, exposes `penguin rsi` commands, HTTP stack controls, Settings status, two Agent Skills, and the four-stage experiment workbench."
+authors = ["Prism-Shadow <https://github.com/Prism-Shadow>"]
+license = "Apache-2.0"
+repository = "https://github.com/Prism-Shadow/universal-evolution-protocol"
+homepage = "https://github.com/Prism-Shadow/universal-evolution-protocol/tree/v0.3.4/plugins/rsi-experiment-workbench"
+title = "UEP Workbench"
+title_zh = "UEP工作台"
+description_zh = "管理本机项目和已连接的实验服务。选择 Skill 与会话，核对预算，查看诊断归因、自动纠错、逐题统计与验证凭证，确认后写回或回滚。"
+keywords = ["penguin-plugin", "penguinharness", "workbench", "skills", "rsi"]
+categories = ["rsi"]
+owners = ["Chasen-Liao"]
+integrity = "sha512-Z4IkXQGXhmGVOEu13SlByojmx/Mf/lM02BgUvMvaAG7zhHYyCs3gg5nZcGgNHICms9HuLYifOXv45M3gy2+taw=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/universal-evolution-protocol/releases/download/v0.3.4/penguinharness-rsi-experiment-workbench-0.3.4.tgz"
