@@ -1,0 +1,18 @@
+name = "@penguinharness/recall-lab"
+version = "0.1.0"
+description = "Recall Lab: a course workspace beside your Agent — parse lecture decks and PDFs, map the exam scope, generate practice and retest the points you miss."
+authors = ["Chloe-nly <@Chloe-nly>"]
+license = "Apache-2.0"
+repository = "https://github.com/Prism-Shadow/penguin-harness-apps"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-apps/tree/main/plugins/recall-lab"
+title = "Recall Lab"
+title_zh = "Recall Lab"
+description_zh = "把课件、PDF 与讲义变成一门可复习的课：解析资料、生成复习地图、按章节或整卷刷题，并把错题做成复测。"
+keywords = ["workbench", "study", "exam-prep", "flashcards"]
+categories = ["utilities", "learning-life"]
+owners = ["Chloe-nly"]
+integrity = "sha512-jzs65NfK4l7086t9FKDkCZK4uoijA0NEUHcYxt2G9/dcAjeH1mPtinAypygA5gYX6f/uL8FHD6h06M7nMAoBVA=="
+
+[[channels]]
+kind = "github"
+url = "https://github.com/Prism-Shadow/penguin-harness-apps/releases/latest/download/recall-lab-0.1.0.tgz"
