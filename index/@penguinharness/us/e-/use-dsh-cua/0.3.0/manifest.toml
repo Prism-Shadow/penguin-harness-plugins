@@ -1,18 +1,18 @@
 name = "@penguinharness/use-dsh-cua"
-version = "0.2.0"
+version = "0.3.0"
 description = "Use DeepSeek’s bundled desktop driver to read and operate app windows in the background on macOS 14+ and Windows 11 x64. Approve each app on the computer running PenguinHarness."
 authors = ["Prism-Shadow <https://github.com/Prism-Shadow>"]
 license = "Apache-2.0"
 repository = "https://github.com/Prism-Shadow/penguin-harness-apps"
-homepage = "https://github.com/Prism-Shadow/penguin-harness-apps/tree/use-dsh-cua-v0.2.0/plugins/use-dsh-cua"
+homepage = "https://github.com/Prism-Shadow/penguin-harness-apps/tree/use-dsh-cua-v0.3.0/plugins/use-dsh-cua"
 title = "DSH Computer Use"
 title_zh = "DSH 电脑操作"
 description_zh = "通过插件自带的 DeepSeek 桌面驱动，在后台读取和操作 macOS 14 及以上版本或 Windows 11 x64 的应用窗口。请在运行 PenguinHarness 的电脑上逐个授权应用。"
 keywords = ["penguin-plugin", "computer-use", "deepseek", "dsh", "accessibility"]
 categories = ["office-productivity"]
 owners = ["hiyouga"]
-integrity = "sha512-Zr8ZzdPJp1eUgvc8PyqRFcDHx9xFoGt1DsQqA0N8AL0Z9URekmzR9rGS3buMEzJeLjKJts0FlfoiOTy/0SdehA=="
+integrity = "sha512-yFrOMcNJIALV/Uj9i8iNEbvYWz2DFlKu2HllwhSs2Qz8iJSdzvxQbgqvJmg0jqabY9UFF3PSpMdupmMbakYpLQ=="
 
 [[channels]]
 kind = "github"
-url = "https://github.com/Prism-Shadow/penguin-harness-apps/releases/download/use-dsh-cua-v0.2.0/use-dsh-cua-0.2.0.tgz"
+url = "https://github.com/Prism-Shadow/penguin-harness-apps/releases/download/use-dsh-cua-v0.3.0/use-dsh-cua-0.3.0.tgz"
